@@ -17,7 +17,7 @@ Ruang belajar yang baik membutuhkan keseimbangan antara elemen visual dan fungsi
 
 ## Prinsip Dasar Dekorasi Dinding Ruang Belajar Minimalis Modern
 
-**Prinsip utama dekorasi dinding ruang belajar minimalis modern adalah "less is more"—fokus pada elemen yang fungsional, tahan lama, dan tidak berlebihan.** Hindari ornamen rumit yang dapat mengalihkan perhatian. Pilih warna netral seperti putih, abu-abu, atau krem sebagai latar, lalu tambahkan aksen kayu atau logam untuk sentuhan modern. Pastikan dekorasi tidak menghalangi sirkulasi udara dan cahaya alami.
+**Prinsip utama dekorasi dinding ruang belajar minimalis modern adalah "less is more"—fokus pada elemen yang fungsional, tahan lama, dan tidak berlebihan.** Hindari ornamen rumit yang dapat mengalihkan perhatian. Pilih warna netral sebagai latar berdasarkan panduan [ide warna cat ruang kerja yang meningkatkan fokus](/blog/ide-warna-cat-ruang-kerja-yang-meningkatkan-fokus) seperti sage green, putih, atau abu-abu, lalu tambahkan aksen kayu atau logam untuk sentuhan modern. Pastikan dekorasi tidak menghalangi sirkulasi udara dan cahaya alami.
 
 Selain itu, pertimbangkan aspek ergonomis: posisi dekorasi harus sejajar dengan mata saat duduk, tidak terlalu tinggi atau rendah. Gunakan prinsip simetri atau asimetri terkontrol untuk menciptakan keseimbangan visual. Material ramah lingkungan dan mudah dibersihkan juga menjadi nilai tambah, terutama untuk ruang belajar anak.
 
@@ -27,7 +27,7 @@ Berikut adalah ide-ide dekorasi dinding yang dapat Anda terapkan untuk menciptak
 
 ### 1. Rak Dinding Terbuka Multifungsi
 
-**Rak dinding terbuka adalah pilihan serbaguna untuk menyimpan buku, alat tulis, dan dekorasi kecil tanpa memakan ruang lantai.** Pilih rak dengan desain geometris sederhana dari kayu atau logam. Susun buku secara vertikal dengan warna senada, dan tambahkan beberapa tanaman kecil atau jam meja untuk sentuhan hidup. Pastikan rak dipasang kokoh dan tidak terlalu penuh agar kesan minimalis tetap terjaga.
+**Rak dinding terbuka adalah pilihan serbaguna untuk menyimpan buku, alat tulis, dan dekorasi kecil tanpa memakan ruang lantai.** Pilih rak dengan desain geometris sederhana dari kayu atau logam. Susun buku secara vertikal dengan warna senada, dan terapkan [cara menata tanaman hias indoor di meja kerja](/blog/cara-menata-tanaman-hias-indoor-di-meja-kerja) untuk menempatkan pot sukulen kecil sebagai penyegar visual. Pastikan rak dipasang kokoh dan tidak terlalu penuh agar kesan minimalis tetap terjaga.
 
 ### 2. Papan Tulis atau Whiteboard Magnetik
 

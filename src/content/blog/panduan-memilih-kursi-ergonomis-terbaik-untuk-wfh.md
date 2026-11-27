@@ -19,6 +19,8 @@ Duduk terlalu lama di kursi biasa dapat menyebabkan tekanan berlebih pada tulang
 - Mengurangi tekanan pada pinggul dan paha.
 - Meningkatkan produktivitas karena tubuh lebih rileks.
 
+Agar manfaat kesehatan semakin maksimal, padukan kursi ergonomis Anda dengan [meja kerja standing desk harga terjangkau](/blog/rekomendasi-meja-kerja-standing-desk-harga-terjangkau) sehingga Anda bisa berselang-seling antara posisi duduk dan berdiri sepanjang hari kerja.
+
 ## Fitur Kunci yang Harus Diperhatikan
 
 ### 1. Lumbar Support (Penyangga Punggung Bawah)
@@ -79,6 +81,7 @@ Berdasarkan diskusi di komunitas, budget sekitar 5 juta sudah bisa mendapatkan k
 3. **Perhatikan kebijakan garansi**: Garansi panjang menandakan kepercayaan pabrikan.
 4. **Baca review pengguna**: Cari ulasan di forum atau marketplace untuk mengetahui kelemahan produk.
 5. **Jangan tergiur harga murah**: Kursi murah seringkali tidak memiliki fitur ergonomis esensial.
+6. **Lengkapi dengan pencahayaan yang ramah mata**: Selain postur tubuh, jaga kesehatan visual dari silau layar menggunakan [monitor bar light terbaik untuk mata lelah](/blog/rekomendasi-monitor-bar-light-terbaik-untuk-mata-lelah).
 
 ## Kesimpulan
 

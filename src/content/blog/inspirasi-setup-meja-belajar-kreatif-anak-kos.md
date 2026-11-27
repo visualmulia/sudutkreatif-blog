@@ -18,7 +18,7 @@ Setup meja belajar kreatif anak kos tidak harus mahal atau rumit. Fokus utama ad
 
 ## Mengapa Setup Meja Belajar Penting untuk Anak Kos?
 
-Sebagai anak kos, kamar adalah tempat tinggal sekaligus ruang belajar. Tanpa setup yang tepat, meja belajar sering kali menjadi tempat menumpuk barang, membuat Anda malas belajar atau bekerja. Padahal, lingkungan yang teratur dan nyaman terbukti meningkatkan fokus dan produktivitas. Dengan inspirasi setup meja belajar kreatif anak kos, Anda bisa memaksimalkan fungsi kamar sempit tanpa mengorbankan kenyamanan.
+Sebagai anak kos, kamar adalah tempat tinggal sekaligus ruang belajar. Tanpa setup yang tepat, meja belajar sering kali menjadi tempat menumpuk barang, membuat Anda malas belajar atau bekerja. Padahal, lingkungan yang teratur dan nyaman terbukti meningkatkan fokus dan produktivitas. Dengan inspirasi setup meja belajar kreatif anak kos, Anda bisa memaksimalkan fungsi kamar sempit tanpa mengorbankan kenyamanan. Prinsip penataan hemat ruang serupa juga dapat Anda temukan pada panduan [desain ruang kerja minimalis di rumah sempit](/blog/desain-ruang-kerja-minimalis-di-rumah-sempit).
 
 ## 7 Ide Setup Meja Belajar Kreatif untuk Kamar Kos
 
@@ -44,7 +44,7 @@ Pencahayaan yang baik sangat penting. Letakkan meja dekat jendela untuk memanfaa
 
 ### 6. Gunakan Tray atau Wadah Kecil untuk Barang Sehari-hari
 
-Seperti yang disarankan oleh pengguna Lemon8, siapkan tray kecil di meja untuk menaruh kunci, dompet, jam tangan, atau headphone. Ini mencegah barang-barang kecil berserakan dan membuat meja terlihat rapi.
+Seperti yang disarankan oleh pengguna Lemon8, siapkan tray kecil di meja untuk menaruh kunci, dompet, jam tangan, atau headphone. Ini mencegah barang-barang kecil berserakan dan membuat meja terlihat rapi. Anda juga bisa melengkapinya dengan berbagai [aksesoris meja kerja minimalis penambah produktivitas](/blog/aksesoris-meja-kerja-minimalis-penambah-produktivitas) lainnya seperti pen holder dan desk mat.
 
 ### 7. Tambahkan Tanaman Hias Kecil
 
@@ -82,7 +82,7 @@ Letakkan barang yang sering digunakan (seperti laptop dan pulpen) di area yang m
 
 ### 2. Gunakan Kabel Management
 
-Kabel charger dan kabel laptop sering membuat meja terlihat berantakan. Gunakan pengikat kabel atau selotip kabel untuk merapikannya. Anda juga bisa menggunakan kabel clip yang ditempel di bawah meja.
+Kabel charger dan kabel laptop sering membuat meja terlihat berantakan. Ikuti panduan praktis [cara menata kabel meja kerja agar rapi estetis](/blog/cara-menata-kabel-meja-kerja-agar-rapi-estetis) menggunakan pengikat velcro atau kabel clip yang ditempel di bawah meja agar lantai dan meja tetap bersih bebas kusut.
 
 ### 3. Buat Zona Khusus untuk Setiap Aktivitas
 

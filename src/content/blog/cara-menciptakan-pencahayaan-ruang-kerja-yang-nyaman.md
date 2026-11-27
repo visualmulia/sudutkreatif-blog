@@ -39,7 +39,7 @@ Pencahayaan yang tepat di ruang kerja bukan sekadar soal estetika, tetapi faktor
 **Pencahayaan berlapis mencakup tiga jenis: ambient (umum), task (tugas), dan accent (aksen). Kombinasi ketiganya menciptakan ruang kerja yang nyaman dan fleksibel.**
 
 - **Ambient lighting:** Lampu plafon atau lampu gantung sebagai sumber cahaya utama. Pilih yang tidak menyilaukan dan merata.
-- **Task lighting:** Lampu meja yang dapat diatur arahnya untuk menerangi area kerja spesifik. Pastikan tidak menimbulkan bayangan tajam.
+- **Task lighting:** Lampu meja yang dapat diatur arahnya untuk menerangi area kerja spesifik. Jika area meja terbatas atau Anda ingin menghindari silau layar monitor, Anda bisa memasang [monitor bar light terbaik untuk mata lelah](/blog/rekomendasi-monitor-bar-light-terbaik-untuk-mata-lelah).
 - **Accent lighting:** Lampu dinding atau strip LED untuk menambah dimensi dan mengurangi kelelahan mata.
 
 Dengan layered lighting, Anda dapat menyesuaikan intensitas cahaya sesuai kebutuhan, misalnya lebih terang saat bekerja dan lebih redup saat bersantai.
@@ -71,7 +71,7 @@ Dengan layered lighting, Anda dapat menyesuaikan intensitas cahaya sesuai kebutu
 
 ## 7. Tambahkan Sentuhan Hijau dan Warna yang Menenangkan
 
-**Tanaman hias tidak hanya mempercantik ruang kerja, tetapi juga memberikan efek relaksasi dan meningkatkan kualitas udara. Padukan dengan warna dinding yang lembut seperti putih, krem, atau hijau muda untuk memantulkan cahaya secara optimal.** Hindari warna gelap yang menyerap cahaya dan membuat ruangan terasa sempit. Menurut sumber, sentuhan hijau dapat meningkatkan mood dan membantu fokus saat bekerja.
+**Tanaman hias tidak hanya mempercantik ruang kerja, tetapi juga memberikan efek relaksasi dan meningkatkan kualitas udara. Padukan dengan warna dinding yang lembut seperti putih, krem, atau hijau muda untuk memantulkan cahaya secara optimal.** Untuk pilihan warna dinding yang optimal, simak referensi [ide warna cat ruang kerja yang meningkatkan fokus](/blog/ide-warna-cat-ruang-kerja-yang-meningkatkan-fokus) yang sudah terbukti secara psikologis. Hindari warna gelap yang menyerap cahaya dan membuat ruangan terasa sempit. Menurut sumber, sentuhan hijau dapat meningkatkan mood dan membantu fokus saat bekerja.
 
 ## 8. Jaga Kebersihan dan Perawatan Lampu
 

@@ -15,7 +15,7 @@ Bekerja dari rumah (WFH) di rumah sempit bukanlah halangan untuk memiliki ruang 
 
 ## Mengapa Desain Ruang Kerja Minimalis Penting untuk Rumah Sempit?
 
-Ruang kerja minimalis mengutamakan fungsi tanpa mengorbankan estetika. Dengan pendekatan 'less is more', Anda bisa menghindari kesan sumpek dan tetap fokus saat bekerja. Desain ini juga memudahkan perawatan dan membuat ruangan terasa lebih luas.
+Ruang kerja minimalis mengutamakan fungsi tanpa mengorbankan estetika. Dengan pendekatan 'less is more', Anda bisa menghindari kesan sumpek dan tetap fokus saat bekerja. Desain ini juga memudahkan perawatan dan membuat ruangan terasa lebih luas. Bagi Anda yang tinggal di hunian sewa atau kamar kos berukuran kompak, konsep serupa dapat disesuaikan melalui [inspirasi setup meja belajar kreatif anak kos](/blog/inspirasi-setup-meja-belajar-kreatif-anak-kos) yang ramah budget.
 
 ## 7 Ide Desain Ruang Kerja Minimalis di Rumah Sempit
 
@@ -74,7 +74,7 @@ Pencahayaan yang baik sangat penting. Kombinasikan cahaya alami dengan lampu mej
 ## Kesalahan Umum yang Harus Dihindari
 
 - **Terlalu banyak furnitur**: Pilih hanya yang esensial.
-- **Mengabaikan manajemen kabel**: Kabel berantakan membuat ruang terlihat semrawut. Gunakan clip kabel atau selongsong.
+- **Mengabaikan manajemen kabel**: Kabel berantakan membuat ruang terlihat semrawut. Terapkan [cara menata kabel meja kerja agar rapi estetis](/blog/cara-menata-kabel-meja-kerja-agar-rapi-estetis) menggunakan clip kabel, cable box, atau selongsong pelindung.
 - **Pencahayaan redup**: Bekerja di tempat gelap membuat mata cepat lelah.
 - **Meja terlalu penuh**: Sisakan ruang kosong di meja untuk gerakan tangan.
 

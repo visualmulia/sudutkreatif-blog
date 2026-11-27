@@ -34,7 +34,7 @@ Pencahayaan yang buruk dapat menyebabkan mata cepat lelah dan sakit kepala. Lamp
 
 ### 3. Cable Organizer atau Pengelola Kabel
 
-Kabel yang berantakan di meja kerja tidak hanya mengganggu pemandangan, tetapi juga dapat membuat Anda tersandung atau merusak perangkat. Cable organizer membantu merapikan kabel charger, kabel LAN, dan kabel lainnya sehingga meja terlihat bersih dan aman. Ada berbagai jenis, mulai dari klip kabel, selang pelindung, hingga kotak penyimpan kabel.
+Kabel yang berantakan di meja kerja tidak hanya mengganggu pemandangan, tetapi juga dapat membuat Anda tersandung atau merusak perangkat. Cable organizer membantu merapikan kabel charger, kabel LAN, dan kabel lainnya sehingga meja terlihat bersih dan aman. Simak panduan komprehensif [cara menata kabel meja kerja agar rapi estetis](/blog/cara-menata-kabel-meja-kerja-agar-rapi-estetis) untuk memilih klip, sleeve, atau under-desk tray yang paling cocok dengan setup Anda.
 
 ### 4. Monitor Stand atau Laptop Stand
 
@@ -50,7 +50,7 @@ Bekerja berjam-jam dengan mouse dapat menyebabkan carpal tunnel syndrome. Mouse 
 
 ### 7. Tanaman Hias Mini
 
-Tanaman hias mini seperti sukulen atau kaktus tidak hanya mempercantik meja, tetapi juga membantu menjernihkan udara dan meningkatkan mood. Menurut penelitian, kehadiran tanaman di ruang kerja dapat mengurangi stres dan meningkatkan kreativitas. Pilihlah tanaman yang mudah dirawat dan tidak membutuhkan banyak cahaya.
+Tanaman hias mini seperti sukulen atau kaktus tidak hanya mempercantik meja, tetapi juga membantu menjernihkan udara dan meningkatkan mood. Menurut penelitian, kehadiran tanaman di ruang kerja dapat mengurangi stres dan meningkatkan kreativitas. Agar tata letak tanaman tidak mengganggu ruang gerak tangan atau dokumen, pelajari panduan [cara menata tanaman hias indoor di meja kerja](/blog/cara-menata-tanaman-hias-indoor-di-meja-kerja) secara estetik.
 
 ### 8. Aksesoris Waktu (Jam Meja atau Pomodoro Timer)
 

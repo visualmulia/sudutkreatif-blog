@@ -65,7 +65,7 @@ Selain memilih warna yang tepat, ada beberapa faktor lain yang perlu Anda pertim
 
 ### Pencahayaan Ruangan
 
-Pencahayaan alami dan buatan sangat mempengaruhi tampilan warna. Warna yang terlihat indah di toko cat mungkin terlihat berbeda di ruangan Anda. Uji sampel warna di dinding dan amati di bawah cahaya yang berbeda.
+Pencahayaan alami dan buatan sangat mempengaruhi tampilan warna. Warna yang terlihat indah di toko cat mungkin terlihat berbeda di ruangan Anda. Pastikan Anda memahami [cara menciptakan pencahayaan ruang kerja yang nyaman](/blog/cara-menciptakan-pencahayaan-ruang-kerja-yang-nyaman) agar refleksi warna cat di dinding menghasilkan iluminasi yang menenangkan bagi mata.
 
 ### Ukuran Ruangan
 
@@ -83,7 +83,7 @@ Pada akhirnya, kenyamanan pribadi adalah yang utama. Pilih warna yang Anda sukai
 
 Setelah memilih warna, berikut adalah tips untuk mengaplikasikannya dengan efektif:
 
-- **Gunakan aksen**: Tidak perlu mengecat seluruh ruangan dengan warna yang sama. Gunakan satu dinding sebagai aksen dengan warna yang lebih berani.
+- **Gunakan aksen**: Tidak perlu mengecat seluruh ruangan dengan warna yang sama. Gunakan satu dinding sebagai aksen dengan warna yang lebih berani, lalu padukan dengan [dekorasi dinding ruang belajar minimalis modern](/blog/dekorasi-dinding-ruang-belajar-minimalis-modern) seperti ambalan rak atau papan magnetik.
 - **Kombinasikan dengan furnitur**: Pilih furnitur yang netral agar warna dinding tetap menonjol.
 - **Tambahkan tanaman**: Tanaman hijau dapat memperkuat efek menenangkan dari warna hijau atau biru.
 - **Perhatikan tekstur**: Warna matte atau glossy dapat mempengaruhi pantulan cahaya dan suasana ruangan.

@@ -20,6 +20,7 @@ Namun, untuk mendapatkan manfaat maksimal, Anda perlu melakukan **panduan setup 
 Sebelum memulai, pastikan Anda memiliki perangkat berikut:
 
 - **Dua monitor** dengan ukuran dan resolusi yang sesuai (idealnya sama atau serupa).
+- **Lampu kerja anti-glare**: Untuk mereduksi mata lelah akibat menatap dua panel monitor secara konstan, pasang [monitor bar light terbaik untuk mata lelah](/blog/rekomendasi-monitor-bar-light-terbaik-untuk-mata-lelah).
 - **Kabel konektor** yang kompatibel: HDMI, DisplayPort, USB-C, atau VGA (untuk perangkat lama).
 - **Adaptor atau docking station** jika laptop Anda hanya memiliki satu port video.
 - **Kartu grafis (GPU)** yang mendukung output ganda. Sebagian besar GPU modern memiliki minimal dua port video.
@@ -83,6 +84,7 @@ Untuk pengguna MacBook, Anda mungkin perlu **docking station** jika ingin menghu
 **Untuk produktivitas maksimal, tempatkan monitor utama sejajar mata, gunakan monitor sekunder untuk referensi, dan manfaatkan fitur snapping windows.** Berikut tips lanjutan:
 
 - **Atur posisi ergonomis**: Letakkan monitor utama tepat di depan Anda, dengan bagian atas layar sejajar mata. Monitor sekunder bisa diletakkan di samping dengan sudut sedikit miring.
+- **Gunakan mouse berpresisi tinggi**: Navigasi kursor lintas dua monitor akan jauh lebih mulus menggunakan [rekomendasi mouse wireless terbaik untuk produktivitas](/blog/rekomendasi-mouse-wireless-terbaik-untuk-produktivitas) dengan fitur multi-DPI dan scrolling cepat.
 - **Gunakan fitur Snap Windows**: Di Windows 11, arahkan kursor ke tombol maximize untuk membagi layar menjadi beberapa zona. Di macOS, gunakan **Stage Manager** atau aplikasi pihak ketiga seperti Rectangle.
 - **Manfaatkan keyboard shortcut**: `Win + Panah` untuk memindahkan jendela antar monitor dengan cepat.
 - **Buat profil tampilan**: Jika sering berpindah antar tugas (kerja, gaming, desain), buat profil pengaturan monitor menggunakan software seperti DisplayFusion.

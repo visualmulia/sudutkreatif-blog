@@ -34,7 +34,7 @@ Keyboard mekanikal hadir dalam berbagai ukuran:
 - **75%**: Lebih ringkas, masih memiliki tombol fungsi dan arrow keys.
 - **60%**: Sangat ringkas, hanya tombol utama. Cocok untuk meja minimalis, tetapi butuh adaptasi karena banyak fungsi tersembunyi.
 
-Untuk pemula, TKL atau 75% sering menjadi pilihan seimbang antara fungsionalitas dan ukuran.
+Untuk pemula, TKL atau 75% sering menjadi pilihan seimbang antara fungsionalitas dan ukuran. Setup meja kerja Anda akan semakin rapi dan estetik jika dipadukan dengan berbagai [aksesoris meja kerja minimalis penambah produktivitas](/blog/aksesoris-meja-kerja-minimalis-penambah-produktivitas) seperti desk pad felt dan wrist rest busa.
 
 ### 3. Material Keycap: PBT vs ABS
 
@@ -47,7 +47,7 @@ Jika budget sangat ketat, ABS masih bisa diterima, tetapi pertimbangkan untuk up
 
 ### 4. Konektivitas: Kabel atau Nirkabel?
 
-Keyboard mekanikal murah umumnya menggunakan kabel USB. Namun, ada juga yang sudah mendukung Bluetooth atau 2.4GHz wireless. Untuk pemula, keyboard kabel lebih sederhana dan tidak perlu mengkhawatirkan baterai. Jika Anda ingin meja bersih, keyboard wireless bisa jadi pilihan, tetapi pastikan kualitas koneksinya baik.
+Keyboard mekanikal murah umumnya menggunakan kabel USB. Namun, ada juga yang sudah mendukung Bluetooth atau 2.4GHz wireless. Untuk pemula, keyboard kabel lebih sederhana dan tidak perlu mengkhawatirkan baterai. Jika Anda ingin meja bersih tanpa juntaian kabel, keyboard wireless bisa dipasangkan dengan [rekomendasi mouse wireless terbaik untuk produktivitas](/blog/rekomendasi-mouse-wireless-terbaik-untuk-produktivitas) agar meja benar-benar rapi.
 
 ### 5. Fitur Tambahan: RGB, Hot-Swappable, dan Lainnya
 

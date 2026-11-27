@@ -33,7 +33,7 @@ Gunakan aturan segitiga atau pengelompokan ganjil (3 atau 5 pot) untuk menciptak
 
 ### 5. Manfaatkan Wadah Vertikal atau Rak Mini
 
-Jika meja sangat sempit, gunakan rak bertingkat atau gantung mini di sisi meja. Ini memaksimalkan ruang vertikal tanpa mengorbankan area kerja.
+Jika meja sangat sempit, gunakan rak bertingkat atau gantung mini di sisi meja. Anda juga bisa menempatkan tanaman di ambalan dinding mengacu pada ide [dekorasi dinding ruang belajar minimalis modern](/blog/dekorasi-dinding-ruang-belajar-minimalis-modern). Ini memaksimalkan ruang vertikal tanpa mengorbankan area kerja utama.
 
 ## Rekomendasi Tanaman Hias Indoor untuk Meja Kerja
 
@@ -71,7 +71,7 @@ Susun tanaman dari yang tertinggi di belakang hingga terpendek di depan. Gunakan
 
 ### 4. Tambahkan Aksesori Pendukung
 
-Gunakan batu hias, moss, atau figura mini untuk mempercantik tampilan. Pastikan aksesori tidak mengganggu fungsi meja.
+Gunakan batu hias, moss, atau figura mini untuk mempercantik tampilan. Pastikan warna pot dan aksesori tanaman selaras dengan [aksesoris meja kerja minimalis penambah produktivitas](/blog/aksesoris-meja-kerja-minimalis-penambah-produktivitas) lainnya seperti desk pad kulit atau pen stand kayu.
 
 ### 5. Atur Pencahayaan Buatan jika Perlu
 
