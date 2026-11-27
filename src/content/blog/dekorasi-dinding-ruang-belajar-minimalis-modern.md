@@ -2,7 +2,7 @@
 title: "Dekorasi Dinding Ruang Belajar Minimalis Modern: 7 Ide Kreatif untuk Fokus Maksimal"
 date: "2026-11-17"
 author: "Admin"
-featured_image: ""
+featured_image: "/images/uploads/dekorasi-dinding-ruang-belajar-minimalis-modern.jpg"
 tags:
   - "Dekorasi Dinding"
   - "Ruang Belajar"
@@ -27,6 +27,8 @@ Berikut adalah ide-ide dekorasi dinding yang dapat Anda terapkan untuk menciptak
 
 ### 1. Rak Dinding Terbuka Multifungsi
 
+![Inspirasi rak dinding terbuka minimalis dan pegboard mood board untuk ruang belajar](/images/uploads/rak-dinding-minimalis-ruang-belajar.jpg)
+
 **Rak dinding terbuka adalah pilihan serbaguna untuk menyimpan buku, alat tulis, dan dekorasi kecil tanpa memakan ruang lantai.** Pilih rak dengan desain geometris sederhana dari kayu atau logam. Susun buku secara vertikal dengan warna senada, dan terapkan [cara menata tanaman hias indoor di meja kerja](/blog/cara-menata-tanaman-hias-indoor-di-meja-kerja) untuk menempatkan pot sukulen kecil sebagai penyegar visual. Pastikan rak dipasang kokoh dan tidak terlalu penuh agar kesan minimalis tetap terjaga.
 
 ### 2. Papan Tulis atau Whiteboard Magnetik
@@ -50,6 +52,8 @@ Berikut adalah ide-ide dekorasi dinding yang dapat Anda terapkan untuk menciptak
 **Cermin dinding berukuran besar dapat memantulkan cahaya dan membuat ruang belajar terasa lebih luas dan terang.** Pilih cermin tanpa bingkai atau dengan bingkai tipis. Letakkan di dinding yang berlawanan dengan jendela untuk memaksimalkan pantulan cahaya alami. Cermin juga berguna untuk memantau postur saat belajar. Pastikan cermin dipasang dengan aman dan tidak menimbulkan pantulan yang menyilaukan.
 
 ### 7. Panel Akustik Kayu untuk Peredam Suara
+
+![Panel akustik kayu slat vertikal dengan aksen lampu dinding minimalis modern](/images/uploads/panel-akustik-kayu-ruang-kerja.jpg)
 
 **Panel akustik kayu tidak hanya meredam suara, tetapi juga memberikan sentuhan estetika modern yang hangat.** Panel ini terbuat dari serat kayu atau kain bertekstur yang dipasang pada dinding. Cocok untuk ruang belajar di rumah yang berdekatan dengan area ramai. Pilih panel dengan warna kayu alami atau abu-abu netral. Selain mengurangi kebisingan, panel akustik juga menambah kesan premium pada ruangan.
 
