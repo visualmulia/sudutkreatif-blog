@@ -2,75 +2,194 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-// Fetch and sort posts by date
 const posts = await getCollection('blog');
-const sortedPosts = posts.sort((a, b) => {
+const sortedPosts = [...posts].sort((a, b) => {
 	const dateA = new Date(a.data.date).getTime();
 	const dateB = new Date(b.data.date).getTime();
 	return dateB - dateA;
 });
 
-// Format date helper
+function estimateReadTime(body: string | undefined): number {
+	const words = (body || '').trim().split(/\s+/).filter(Boolean).length;
+	return Math.max(2, Math.ceil(words / 200));
+}
+
+function classifyPost(post: (typeof sortedPosts)[number]): { track: string; label: string } {
+	const text = `${post.slug} ${post.data.title} ${(post.data.tags || []).join(' ')}`.toLowerCase();
+
+	if (/usaha|bisnis|kreatif|hpp|digital|hampers|kuliner|umkm|produk|modal|po|sambal|lilin|nib|pirt|halal|canva|ekonomi/.test(text)) {
+		return { track: 'usaha', label: 'Ekonomi Kreatif' };
+	}
+	return { track: 'studio', label: 'Studio Kerja Rumah' };
+}
+
+const enrichedPosts = sortedPosts.map((post) => {
+	const meta = classifyPost(post);
+	return {
+		post,
+		readMins: estimateReadTime(post.body),
+		track: meta.track,
+		categoryLabel: meta.label
+	};
+});
+
+const featuredEntry = enrichedPosts[0] || null;
+const gridEntries = enrichedPosts.slice(1);
+
 const formatDate = (dateStr: string | Date) => {
 	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' };
 	return new Date(dateStr).toLocaleDateString('id-ID', options);
 };
 ---
 
-<Layout title="SudutKreatif - Inspirasi Workspace & Home Office Setup">
-	<!-- Hero Section -->
+<Layout title="SudutKreatif — Sudut Ekonomi Kreatif & Ide Usaha Rumahan">
+	<!-- Warm Terracotta Studio Hero -->
 	<section class="hero">
+		<div class="hero-glow" aria-hidden="true"></div>
 		<div class="container hero-container">
-			<span class="hero-tag">Workspace & Productivity</span>
-			<h1 class="hero-title">Bangun Sudut Kerja Impian Anda.</h1>
-			<p class="hero-subtitle">Temukan panduan penataan meja kerja minimalis, rekomendasi gadget produktivitas, dan review desk setup yang menenangkan serta fungsional.</p>
+			<span class="hero-tag">Sudut Ekonomi Kreatif &bull; Ide Usaha Rumahan</span>
+			<h1 class="hero-title">Mulai usaha kreatif dari sudut rumahmu.</h1>
+			<p class="hero-subtitle">
+				Bukan teori motivasi kosong—di SudutKreatif kita membedah ide produk digital, kerajinan custom, jasa UMKM, dan kuliner PO lengkap dengan rincian modal, hitungan HPP, dan cara dapat pembeli pertama.
+			</p>
+			<div class="hero-actions">
+				<a href="/kalkulator-usaha" class="hero-btn-primary">Hitung HPP &amp; Harga Jual &rarr;</a>
+				<a href="/kalkulator-usaha#ide-usaha" class="hero-btn-secondary">Cari Ide Sesuai Modalmu</a>
+			</div>
 		</div>
 	</section>
 
-	<!-- Blog Articles Grid Section -->
+	<!-- Quick Launch Strip: Alat Usaha -->
+	<section class="tools-strip" aria-label="Alat Bantu Usaha Rumahan">
+		<div class="container">
+			<div class="strip-grid">
+				<a href="/kalkulator-usaha#kalkulator-hpp" class="tool-banner-card">
+					<span class="tool-icon">🧮</span>
+					<div>
+						<span class="tool-kicker">ALAT HITUNG GRATIS</span>
+						<strong>Kalkulator HPP, Harga Jual &amp; Titik Balik Modal (BEP)</strong>
+						<span>Hitung modal per pcs sekaligus potongan admin marketplace biar nggak jual rugi.</span>
+					</div>
+					<span class="tool-arrow">&rarr;</span>
+				</a>
+				<a href="/kalkulator-usaha#ide-usaha" class="tool-banner-card">
+					<span class="tool-icon">💡</span>
+					<div>
+						<span class="tool-kicker">PENJARING IDE PRAKTIS</span>
+						<strong>Cari Ide Usaha Kreatif sesuai Modal &amp; Waktu Luangmu</strong>
+						<span>Dari modal laptop &lt; Rp 200 rb sampai kerajinan/kuliner PO skala Rp 300 rb–Rp 1 jt.</span>
+					</div>
+					<span class="tool-arrow">&rarr;</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	<!-- Topic Filter Bar -->
+	<section class="filter-section" aria-label="Saring artikel berdasarkan klaster">
+		<div class="container">
+			<div class="filter-bar">
+				<div class="filter-pills" role="tablist">
+					<button type="button" class="filter-pill is-active" data-track="all">Semua ({enrichedPosts.length})</button>
+					<button type="button" class="filter-pill" data-track="usaha">Ekonomi Kreatif &amp; Usaha</button>
+					<button type="button" class="filter-pill" data-track="studio">Studio &amp; Ruang Produksi</button>
+				</div>
+				<span id="sk-count-label" class="filter-count">Menampilkan {enrichedPosts.length} panduan</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- Featured + Article Grid -->
 	<section class="articles-section" id="articles">
 		<div class="container">
 			{sortedPosts.length === 0 ? (
 				<div class="no-posts">
 					<h3>Belum ada artikel yang diterbitkan.</h3>
-					<p>Artikel otomatis harian Anda akan muncul di sini segera setelah diterbitkan oleh robot.</p>
+					<p>Panduan terbaru akan segera muncul di sini.</p>
 				</div>
 			) : (
-				<div class="grid">
-					{sortedPosts.map((post) => (
-						<article class="card">
-							<a href={`/blog/${post.slug}`} class="card-link">
-								<div class="card-body">
+				<>
+					{featuredEntry && (
+						<article class="featured-card filterable-post" data-track={featuredEntry.track}>
+							<a href={`/blog/${featuredEntry.post.slug}`} class="featured-link">
+								<div class="featured-media">
+									{featuredEntry.post.data.featured_image ? (
+										<img src={featuredEntry.post.data.featured_image} alt={featuredEntry.post.data.title} loading="eager" />
+									) : (
+										<div class="media-fallback">
+											<span>SUDUT KREATIF</span>
+											<strong>Ekonomi Kreatif Rumahan</strong>
+										</div>
+									)}
+									<span class="featured-badge">PANDUAN TERBARU</span>
+								</div>
+								<div class="featured-body">
 									<div class="card-meta">
-										<span class="card-date">{formatDate(post.data.date)}</span>
-										<span class="card-dot">•</span>
-										<span class="card-author">{post.data.author}</span>
+										<span class="cat-pill">{featuredEntry.categoryLabel}</span>
+										<span class="card-dot">&bull;</span>
+										<span>{featuredEntry.readMins} mnt baca</span>
+										<span class="card-dot">&bull;</span>
+										<span>{formatDate(featuredEntry.post.data.date)}</span>
 									</div>
-									<h2 class="card-title">{post.data.title}</h2>
-									<p class="card-desc">
-										{post.data.description || post.body.slice(0, 140) + '...'}
+									<h2 class="featured-title">{featuredEntry.post.data.title}</h2>
+									<p class="featured-desc">
+										{featuredEntry.post.data.description || featuredEntry.post.body.slice(0, 175) + '...'}
 									</p>
-									<div class="card-tags">
-										{post.data.tags.map((tag) => (
-											<span class="tag">#{tag}</span>
-										))}
-									</div>
+									<span class="featured-cta">Baca Bedah Lengkapnya &rarr;</span>
 								</div>
 							</a>
 						</article>
-					))}
-				</div>
+					)}
+
+					<div class="grid">
+						{gridEntries.map(({ post, readMins, track, categoryLabel }) => (
+							<article class="card filterable-post" data-track={track}>
+								<a href={`/blog/${post.slug}`} class="card-link">
+									{post.data.featured_image ? (
+										<div class="card-thumb">
+											<img src={post.data.featured_image} alt={post.data.title} loading="lazy" />
+										</div>
+									) : null}
+									<div class="card-body">
+										<div class="card-meta">
+											<span class={`cat-pill ${track === 'usaha' ? 'is-usaha' : 'is-studio'}`}>{categoryLabel}</span>
+											<span class="card-dot">&bull;</span>
+											<span>{readMins} mnt</span>
+											<span class="card-dot">&bull;</span>
+											<span>{formatDate(post.data.date)}</span>
+										</div>
+										<h3 class="card-title">{post.data.title}</h3>
+										<p class="card-desc">
+											{post.data.description || post.body.slice(0, 140) + '...'}
+										</p>
+										<div class="card-tags">
+											{post.data.tags.slice(0, 3).map((tag) => (
+												<span class="tag">#{tag}</span>
+											))}
+										</div>
+									</div>
+								</a>
+							</article>
+						))}
+					</div>
+				</>
 			)}
 		</div>
 	</section>
 
-	<!-- About Section -->
+	<!-- Editorial Pivot Note -->
 	<section class="about-section" id="about">
 		<div class="container about-container">
 			<div class="about-card">
-				<h2>Tentang SudutKreatif</h2>
-				<p>Kami percaya bahwa ruang kerja yang rapi, indah, dan fungsional adalah kunci kreativitas dan produktivitas maksimal. SudutKreatif menyajikan inspirasi, tips, dan kurasi setup meja kerja minimalis modern bagi desainer, programmer, penulis, dan profesional kreatif lainnya.</p>
-				<a href="/about" class="about-more-link">Pelajari Visi, Misi & Standar Editorial Kami &rarr;</a>
+				<span class="about-kicker">SUDUT EKONOMI KREATIF</span>
+				<h2>Berkarya dari Meja Rumah, Jualan dengan Hitungan Matang.</h2>
+				<p>
+					Mulai dari jualan produk digital tanpa gudang, foto menu tetangga bermodal HP, sampai kerajinan custom sistem pre-order—kita kupas ide usaha kreatif yang masuk akal dijalankan sambil bekerja atau mengurus rumah, sekaligus menjaga arsip penataan ruang studio kerjamu tetap nyaman.
+				</p>
+				<div class="about-links">
+					<a href="/kalkulator-usaha" class="about-btn-primary">Buka Kalkulator HPP &rarr;</a>
+					<a href="/about" class="about-more-link">Tentang Redaksi Kami &rarr;</a>
+				</div>
 			</div>
 		</div>
 	</section>
@@ -82,7 +201,7 @@ const formatDate = (dateStr: string | Date) => {
 		"@type": "WebSite",
 		"name": "SudutKreatif",
 		"url": "https://www.sudutkreatif.web.id",
-		"description": "Inspirasi ruang kerja minimalis modern dan panduan home office setup untuk menunjang produktivitas Anda.",
+		"description": "Sudut Ekonomi Kreatif: panduan ide usaha kreatif dari rumah, kalkulator HPP UMKM, produk digital, dan inspirasi ruang produksi.",
 		"publisher": {
 		  "@type": "Organization",
 		  "name": "SudutKreatif",
@@ -96,100 +215,393 @@ const formatDate = (dateStr: string | Date) => {
 	</script>
 </Layout>
 
+<script is:inline>
+	(() => {
+		const pills = document.querySelectorAll('.filter-pill');
+		const cards = document.querySelectorAll('.filterable-post');
+		const countEl = document.getElementById('sk-count-label');
+
+		pills.forEach((pill) => {
+			pill.addEventListener('click', () => {
+				const track = pill.getAttribute('data-track');
+				pills.forEach((p) => p.classList.remove('is-active'));
+				pill.classList.add('is-active');
+
+				let visible = 0;
+				cards.forEach((card) => {
+					const matches = track === 'all' || card.getAttribute('data-track') === track;
+					card.style.display = matches ? '' : 'none';
+					if (matches) visible++;
+				});
+				if (countEl) countEl.textContent = `Menampilkan ${visible} panduan`;
+			});
+		});
+	})();
+</script>
+
 <style>
-	/* Hero Section */
 	.hero {
-		padding: 7rem 0 5rem 0;
+		position: relative;
+		overflow: hidden;
+		padding: 5.25rem 0 3.75rem;
 		text-align: center;
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.hero-glow {
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(circle at 50% 0%, rgba(180, 83, 9, 0.12) 0%, rgba(22, 101, 52, 0.04) 48%, transparent 72%);
+		pointer-events: none;
 	}
 
 	.hero-container {
-		max-width: 800px;
+		position: relative;
+		max-width: 840px;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 1.25rem;
+		gap: 1.2rem;
 	}
 
 	.hero-tag {
-		font-family: var(--font-sans);
-		font-size: 0.85rem;
-		font-weight: 600;
+		font-size: 0.82rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
 		text-transform: uppercase;
-		letter-spacing: 1.5px;
-		color: var(--accent);
+		color: var(--accent-hover);
 		background-color: var(--accent-light);
-		padding: 0.3rem 0.8rem;
-		border-radius: 20px;
+		padding: 0.36rem 0.95rem;
+		border-radius: 9999px;
+		border: 1px solid rgba(180, 83, 9, 0.2);
 	}
 
 	.hero-title {
-		font-size: 3.5rem;
+		font-size: clamp(2.3rem, 5vw, 3.55rem);
 		font-weight: 800;
-		letter-spacing: -1.5px;
-		line-height: 1.15;
+		letter-spacing: -0.03em;
+		line-height: 1.12;
 	}
 
 	.hero-subtitle {
-		font-size: 1.2rem;
+		font-size: 1.12rem;
 		color: var(--text-secondary);
-		max-width: 650px;
+		max-width: 680px;
+		line-height: 1.65;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.85rem;
+		margin-top: 0.4rem;
+	}
+
+	.hero-btn-primary {
+		padding: 0.85rem 1.45rem;
+		border-radius: 12px;
+		background: var(--accent);
+		color: #FFFFFF;
+		font-weight: 700;
+		font-size: 0.96rem;
+		box-shadow: var(--shadow-md);
+	}
+
+	.hero-btn-primary:hover {
+		background: var(--accent-hover);
+		transform: translateY(-2px);
+	}
+
+	.hero-btn-secondary {
+		padding: 0.85rem 1.35rem;
+		border-radius: 12px;
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		font-weight: 600;
+		font-size: 0.96rem;
+	}
+
+	.hero-btn-secondary:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.tools-strip {
+		padding: 2rem 0 0.75rem;
+	}
+
+	.strip-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.15rem;
+	}
+
+	.tool-banner-card {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.25rem 1.4rem;
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-left: 4px solid var(--accent);
+		border-radius: 14px;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.tool-banner-card:hover {
+		border-color: var(--accent);
+		box-shadow: var(--shadow-md);
+		transform: translateY(-2px);
+	}
+
+	.tool-icon {
+		font-size: 1.9rem;
+		flex-shrink: 0;
+	}
+
+	.tool-kicker {
+		display: block;
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		margin-bottom: 0.15rem;
+	}
+
+	.tool-banner-card strong {
+		display: block;
+		font-size: 1rem;
+		line-height: 1.3;
+		color: var(--text-primary);
+		margin-bottom: 0.2rem;
+	}
+
+	.tool-banner-card span:not(.tool-icon):not(.tool-kicker):not(.tool-arrow) {
+		display: block;
+		font-size: 0.84rem;
+		color: var(--text-secondary);
+		line-height: 1.45;
+	}
+
+	.tool-arrow {
+		margin-left: auto;
+		font-size: 1.15rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	.filter-section {
+		padding: 1.4rem 0 0.4rem;
+	}
+
+	.filter-bar {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.filter-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.filter-pill {
+		padding: 0.45rem 0.95rem;
+		border-radius: 9999px;
+		border: 1px solid var(--border-color);
+		background: var(--card-bg);
+		color: var(--text-secondary);
+		font-family: var(--font-sans);
+		font-size: 0.86rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.filter-pill.is-active {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #FFFFFF;
+	}
+
+	.filter-count {
+		font-size: 0.84rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+
+	.articles-section {
+		padding: 1.5rem 0 2.5rem;
+	}
+
+	.featured-card {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 16px;
+		overflow: hidden;
+		margin-bottom: 2.1rem;
+		box-shadow: var(--shadow-sm);
+		transition: var(--transition);
+	}
+
+	.featured-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-lg);
+		border-color: rgba(180, 83, 9, 0.3);
+	}
+
+	.featured-link {
+		display: grid;
+		grid-template-columns: 1.05fr 1fr;
+		align-items: stretch;
+	}
+
+	.featured-media {
+		position: relative;
+		min-height: 280px;
+		background: var(--surface-soft);
+	}
+
+	.featured-media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.media-fallback {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		background: linear-gradient(135deg, #FEF3C7 0%, #F3EFE6 100%);
+		color: var(--accent-hover);
+		padding: 2rem;
+		text-align: center;
+	}
+
+	.featured-badge {
+		position: absolute;
+		top: 1rem;
+		left: 1rem;
+		padding: 0.3rem 0.75rem;
+		border-radius: 9999px;
+		background: rgba(180, 83, 9, 0.92);
+		color: #FFFFFF;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+	}
+
+	.featured-body {
+		padding: 2.2rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.9rem;
+	}
+
+	.featured-title {
+		font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+		line-height: 1.24;
+	}
+
+	.featured-card:hover .featured-title {
+		color: var(--accent);
+	}
+
+	.featured-desc {
+		color: var(--text-secondary);
+		font-size: 0.98rem;
 		line-height: 1.6;
 	}
 
-	/* Articles Grid */
-	.articles-section {
-		padding: 3rem 0;
+	.featured-cta {
+		font-size: 0.92rem;
+		font-weight: 700;
+		color: var(--accent);
 	}
 
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-		gap: 2.5rem;
+		gap: 1.75rem;
 	}
 
 	.card {
 		background-color: var(--card-bg);
 		border: 1px solid var(--border-color);
-		border-radius: 8px;
+		border-radius: 14px;
 		overflow: hidden;
 		transition: var(--transition);
 		display: flex;
 		flex-direction: column;
+		box-shadow: var(--shadow-sm);
 	}
 
 	.card:hover {
 		transform: translateY(-4px);
 		box-shadow: var(--shadow-md);
-		border-color: #D5CFCE;
+		border-color: rgba(180, 83, 9, 0.28);
+	}
+
+	.card-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.card-thumb {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: var(--surface-soft);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.card-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
 	}
 
 	.card-body {
-		padding: 2.25rem;
+		padding: 1.5rem;
 		display: flex;
 		flex-direction: column;
-		gap: 1rem;
-		height: 100%;
+		gap: 0.72rem;
+		flex: 1;
 	}
 
 	.card-meta {
 		display: flex;
 		align-items: center;
-		gap: 0.5rem;
-		font-size: 0.8rem;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		font-size: 0.78rem;
 		color: var(--text-secondary);
-		font-weight: 500;
+		font-weight: 600;
 	}
 
-	.card-dot {
-		font-size: 0.6rem;
+	.cat-pill {
+		color: var(--accent-hover);
+		background: var(--accent-light);
+		padding: 0.16rem 0.55rem;
+		border-radius: 9999px;
+		font-weight: 700;
+	}
+
+	.cat-pill.is-studio {
+		color: #3F4A3E;
+		background: #E8ECE7;
 	}
 
 	.card-title {
-		font-size: 1.4rem;
-		font-weight: 700;
+		font-size: 1.24rem;
 		line-height: 1.3;
-		transition: var(--transition);
 	}
 
 	.card:hover .card-title {
@@ -198,8 +610,8 @@ const formatDate = (dateStr: string | Date) => {
 
 	.card-desc {
 		color: var(--text-secondary);
-		font-size: 0.95rem;
-		line-height: 1.5;
+		font-size: 0.92rem;
+		line-height: 1.55;
 		display: -webkit-box;
 		-webkit-line-clamp: 3;
 		-webkit-box-orient: vertical;
@@ -209,82 +621,98 @@ const formatDate = (dateStr: string | Date) => {
 	.card-tags {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.5rem;
+		gap: 0.4rem;
 		margin-top: auto;
-		padding-top: 0.5rem;
+		padding-top: 0.4rem;
 	}
 
 	.tag {
-		font-size: 0.8rem;
-		font-weight: 500;
-		color: var(--accent);
-		background-color: var(--accent-light);
-		padding: 0.15rem 0.5rem;
-		border-radius: 4px;
-	}
-
-	.no-posts {
-		text-align: center;
-		padding: 6rem 0;
-		border: 1px dashed var(--border-color);
-		background-color: #FFFFFF;
-		border-radius: 8px;
+		font-size: 0.76rem;
+		font-weight: 600;
 		color: var(--text-secondary);
-		display: flex;
-		flex-direction: column;
-		gap: 0.5rem;
+		background-color: var(--bg-color);
+		border: 1px solid var(--border-color);
+		padding: 0.14rem 0.5rem;
+		border-radius: 6px;
 	}
 
-	/* About Section */
 	.about-section {
-		padding: 5rem 0;
+		padding: 2.5rem 0 1.5rem;
 	}
 
 	.about-card {
-		background-color: #FFFFFF;
+		background: linear-gradient(135deg, #FFFFFF 0%, #FEF6E6 100%);
 		border: 1px solid var(--border-color);
-		border-radius: 8px;
-		padding: 3.5rem;
+		border-radius: 16px;
+		padding: 3rem;
 		text-align: center;
-		max-width: 800px;
+		max-width: 860px;
 		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
-		gap: 1.25rem;
+		align-items: center;
+		gap: 1rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.about-kicker {
+		font-size: 0.74rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--accent);
 	}
 
 	.about-card h2 {
-		font-size: 2rem;
-		letter-spacing: -0.5px;
+		font-size: clamp(1.5rem, 2.8vw, 2.05rem);
 	}
 
 	.about-card p {
-		font-size: 1.05rem;
+		font-size: 1.02rem;
 		color: var(--text-secondary);
+		max-width: 680px;
 		line-height: 1.7;
 	}
 
-	.about-more-link {
-		font-size: 1rem;
-		font-weight: 600;
-		color: var(--accent);
-		display: inline-flex;
+	.about-links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
 		align-items: center;
-		margin-top: 0.5rem;
-		transition: var(--transition);
+		gap: 1.25rem;
+		margin-top: 0.4rem;
 	}
 
-	.about-more-link:hover {
-		color: var(--accent-hover);
-		transform: translateX(4px);
+	.about-btn-primary {
+		padding: 0.75rem 1.35rem;
+		border-radius: 10px;
+		background: var(--accent);
+		color: #FFFFFF;
+		font-weight: 700;
+		font-size: 0.92rem;
 	}
 
-	@media (max-width: 768px) {
-		.hero-title {
-			font-size: 2.5rem;
+	.about-btn-primary:hover {
+		background: var(--accent-hover);
+	}
+
+	.about-more-link {
+		font-size: 0.94rem;
+		font-weight: 700;
+		color: var(--accent);
+	}
+
+	@media (max-width: 900px) {
+		.strip-grid, .featured-link {
+			grid-template-columns: 1fr;
 		}
-		.about-card {
-			padding: 2rem;
+		.featured-media {
+			min-height: 220px;
+		}
+	}
+
+	@media (max-width: 600px) {
+		.featured-body, .about-card {
+			padding: 1.5rem;
 		}
 	}
 </style>

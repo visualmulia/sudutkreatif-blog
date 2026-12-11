@@ -1,0 +1,840 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+	title="Kalkulator HPP, Harga Jual & Ide Usaha Kreatif - SudutKreatif"
+	description="Alat hitung gratis untuk menentukan HPP modal produksi, harga jual aman setelah potongan marketplace, titik balik modal (BEP), dan ide usaha kreatif sesuai modalmu.">
+
+	<section class="tools-hero">
+		<div class="container tools-hero-inner">
+			<span class="tools-pill">ALAT BANTU UMKM &amp; KREATOR RUMAHAN &bull; GRATIS</span>
+			<h1>Hitung HPP Biar Nggak Jual Rugi di Potongan Aplikasi.</h1>
+			<p class="tools-lead">
+				Banyak usaha rumahan ramai pesanan tapi uangnya nggak pernah ngumpul karena lupa menghitung kemasan, listrik, dan potongan admin marketplace. Cek angka amannya di sini dalam 30 detik.
+			</p>
+
+			<div class="tools-tabs" role="tablist" aria-label="Pilih Alat Usaha">
+				<button type="button" class="tool-tab is-active" data-tab="kalkulator-hpp" role="tab" aria-selected="true">
+					<span>🧮</span>
+					<span>Kalkulator HPP &amp; Harga Jual</span>
+				</button>
+				<button type="button" class="tool-tab" data-tab="ide-usaha" role="tab" aria-selected="false">
+					<span>💡</span>
+					<span>Cari Ide Usaha Sesuai Modal</span>
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="tools-workspace">
+		<div class="container workspace-container">
+
+			<!-- TAB 1: KALKULATOR HPP -->
+			<div id="panel-kalkulator-hpp" class="tool-panel is-active" role="tabpanel">
+				<div class="panel-head">
+					<span class="panel-kicker">ALAT 01 &bull; HARGA POKOK PRODUKSI &amp; BEP</span>
+					<h2>Simulasi Modal, Harga Jual Ideal &amp; Titik Balik Modal</h2>
+					<p>Pilih contoh cepat atau masukkan angka bahan produkmu sendiri. Rumus sudah otomatis menjaga agar target untung bersih tidak tergerus potongan marketplace.</p>
+				</div>
+
+				<div class="example-strip">
+					<span>Isi Contoh Cepat:</span>
+					<button type="button" class="ex-btn" data-ex="candle">Lilin Aromaterapi PO</button>
+					<button type="button" class="ex-btn" data-ex="sambal">Sambal / Chilli Oil Botol</button>
+					<button type="button" class="ex-btn" data-ex="digital">Template Canva / Produk Digital</button>
+				</div>
+
+				<div class="tool-grid">
+					<div class="control-card">
+						<div class="field-group">
+							<label for="hpp-gear" class="field-label">Modal Alat Awal Sekali Beli (Rp) <small>(isi 0 jika alat sudah punya)</small></label>
+							<input id="hpp-gear" type="number" min="0" step="50000" value="450000" class="num-input" />
+						</div>
+
+						<div class="dual-row">
+							<div class="field-group">
+								<label for="hpp-material" class="field-label">Bahan Baku / Pcs (Rp)</label>
+								<input id="hpp-material" type="number" min="0" step="500" value="14000" class="num-input" />
+							</div>
+							<div class="field-group">
+								<label for="hpp-pack" class="field-label">Kemasan &amp; Stiker / Pcs (Rp)</label>
+								<input id="hpp-pack" type="number" min="0" step="500" value="4000" class="num-input" />
+							</div>
+						</div>
+
+						<div class="dual-row">
+							<div class="field-group">
+								<label for="hpp-ops" class="field-label">Listrik, Gas, Kuota / Pcs (Rp)</label>
+								<input id="hpp-ops" type="number" min="0" step="500" value="2000" class="num-input" />
+							</div>
+							<div class="field-group">
+								<label for="hpp-margin" class="field-label">Target Untung Bersih (%)</label>
+								<input id="hpp-margin" type="number" min="5" max="400" step="5" value="60" class="num-input" />
+							</div>
+						</div>
+
+						<div class="field-group">
+							<label for="hpp-fee" class="field-label">Potongan Admin Saluran Jualan (%)</label>
+							<input id="hpp-fee" type="number" min="0" max="45" step="0.5" value="8" class="num-input" />
+							<div class="preset-row">
+								<button type="button" class="fee-btn" data-fee="0">0% (WhatsApp Langsung)</button>
+								<button type="button" class="fee-btn is-selected" data-fee="8">8% (Marketplace)</button>
+								<button type="button" class="fee-btn" data-fee="22">22% (Aplikasi Antar/Ojol)</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="result-card">
+						<div class="result-top">
+							<div>
+								<span class="result-caption">SARAN HARGA JUAL IDEAL / PCS</span>
+								<div id="out-price" class="result-big">Rp 34.800</div>
+							</div>
+							<button type="button" id="copy-hpp-btn" class="copy-btn">Salin Hitungan</button>
+						</div>
+
+						<div class="metrics-grid">
+							<div class="metric-box">
+								<span>Modal Produksi (HPP) / Pcs</span>
+								<strong id="out-hpp">Rp 20.000</strong>
+							</div>
+							<div class="metric-box">
+								<span>Potongan Admin Platform</span>
+								<strong id="out-fee" class="text-warn">Rp 2.784</strong>
+							</div>
+							<div class="metric-box metric-profit">
+								<span>Untung Bersih Masuk Kantong</span>
+								<strong id="out-profit">Rp 12.016</strong>
+							</div>
+							<div class="metric-box">
+								<span>Balik Modal Alat (BEP)</span>
+								<strong id="out-bep">38 pcs terjual</strong>
+							</div>
+						</div>
+
+						<div id="hpp-note" class="note-box"></div>
+
+						<div class="tool-links-footer">
+							<span>Pelajari rincian lengkapnya:</span>
+							<a href="/blog/cara-menghitung-hpp-dan-harga-jual-usaha-kreatif-rumahan">Cara Hitung HPP &amp; Harga Jual</a>
+							<a href="/blog/ide-usaha-kreatif-rumahan-modal-kecil-menuju-2027">7 Ide Usaha Modal Kecil 2027</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<!-- TAB 2: CARI IDE USAHA -->
+			<div id="panel-ide-usaha" class="tool-panel" role="tabpanel" hidden>
+				<div class="panel-head">
+					<span class="panel-kicker">ALAT 02 &bull; PENJARING IDE REALISTIS</span>
+					<h2>Temukan Ide Usaha Kreatif yang Pas dengan Modal &amp; Waktumu</h2>
+					<p>Pilih modal awal yang nyaman kamu keluarkan dan minatmu—kami tampilkan ide yang paling realistis dijalankan dari sudut rumah beserta cara mencari pembeli pertamanya.</p>
+				</div>
+
+				<div class="matcher-controls">
+					<div class="field-group">
+						<label for="m-budget" class="field-label">1. Modal Awal Siap Pakai</label>
+						<select id="m-budget" class="select-input">
+							<option value="nol">Di bawah Rp 200 ribu (Bermodal HP/Laptop)</option>
+							<option value="kecil" selected>Rp 300 ribu – Rp 1 juta (Skala Meja/Dapur)</option>
+							<option value="menengah">Rp 1 juta – Rp 3 juta (Alat Mini Terencana)</option>
+						</select>
+					</div>
+					<div class="field-group">
+						<label for="m-time" class="field-label">2. Waktu Luang Mingguan</label>
+						<select id="m-time" class="select-input">
+							<option value="sampingan">Sampingan Malam (1–2 jam/hari)</option>
+							<option value="po" selected>Akhir Pekan / Sistem Pre-Order (PO)</option>
+							<option value="penuh">Fokus Penuh dari Rumah</option>
+						</select>
+					</div>
+					<div class="field-group">
+						<label for="m-interest" class="field-label">3. Bidang yang Paling Kamu Nikmati</label>
+						<select id="m-interest" class="select-input">
+							<option value="digital">Produk Digital &amp; Desain Ringan</option>
+							<option value="jasa">Jasa Kreatif untuk UMKM Sekitar</option>
+							<option value="kerajinan" selected>Kerajinan Tangan, Lilin &amp; Hampers</option>
+							<option value="kuliner">Kuliner Kemasan &amp; Bumbu Rumahan</option>
+						</select>
+					</div>
+				</div>
+
+				<div id="matcher-results" class="matcher-grid"></div>
+			</div>
+
+		</div>
+	</section>
+
+</Layout>
+
+<script is:inline>
+	(() => {
+		const fmtRp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+
+		// Tab Switching + Hash
+		const tabBtns = document.querySelectorAll('.tool-tab');
+		const tabPanels = document.querySelectorAll('.tool-panel');
+
+		function activateTab(tabId, updateHash = false) {
+			tabBtns.forEach((b) => {
+				const on = b.getAttribute('data-tab') === tabId;
+				b.classList.toggle('is-active', on);
+				b.setAttribute('aria-selected', on ? 'true' : 'false');
+			});
+			tabPanels.forEach((p) => {
+				const on = p.id === 'panel-' + tabId;
+				p.classList.toggle('is-active', on);
+				if (on) p.removeAttribute('hidden');
+				else p.setAttribute('hidden', '');
+			});
+			if (updateHash && history.replaceState) {
+				history.replaceState(null, '', '#' + tabId);
+			}
+		}
+
+		tabBtns.forEach((b) => {
+			b.addEventListener('click', () => activateTab(b.getAttribute('data-tab'), true));
+		});
+
+		const initHash = window.location.hash.replace('#', '');
+		if (initHash === 'kalkulator-hpp' || initHash === 'ide-usaha') {
+			activateTab(initHash, false);
+		}
+
+		// --- TOOL 1: KALKULATOR HPP ---
+		const gearEl = document.getElementById('hpp-gear');
+		const matEl = document.getElementById('hpp-material');
+		const packEl = document.getElementById('hpp-pack');
+		const opsEl = document.getElementById('hpp-ops');
+		const marginEl = document.getElementById('hpp-margin');
+		const feeEl = document.getElementById('hpp-fee');
+		const feeBtns = document.querySelectorAll('.fee-btn');
+
+		const presets = {
+			candle: { gear: 450000, material: 14000, pack: 4000, ops: 2000, margin: 60, fee: 8 },
+			sambal: { gear: 350000, material: 16500, pack: 4500, ops: 2500, margin: 55, fee: 8 },
+			digital: { gear: 0, material: 0, pack: 0, ops: 1500, margin: 300, fee: 5 }
+		};
+
+		function calcHpp() {
+			const gear = Math.max(0, Number(gearEl.value) || 0);
+			const mat = Math.max(0, Number(matEl.value) || 0);
+			const pack = Math.max(0, Number(packEl.value) || 0);
+			const ops = Math.max(0, Number(opsEl.value) || 0);
+			const marginPct = Math.max(0, Number(marginEl.value) || 0);
+			const feePct = Math.min(45, Math.max(0, Number(feeEl.value) || 0));
+
+			const hpp = mat + pack + ops;
+			const targetNet = hpp > 0 ? hpp * (marginPct / 100) : 25000;
+			const rawPrice = (hpp + targetNet) / (1 - feePct / 100);
+			const idealPrice = Math.ceil(rawPrice / 100) * 100;
+			const adminCut = idealPrice * (feePct / 100);
+			const actualProfit = idealPrice - adminCut - hpp;
+			const bepUnits = actualProfit > 0 ? Math.ceil(gear / actualProfit) : 0;
+
+			document.getElementById('out-hpp').textContent = fmtRp(hpp);
+			document.getElementById('out-price').textContent = fmtRp(idealPrice);
+			document.getElementById('out-fee').textContent = fmtRp(adminCut);
+			document.getElementById('out-profit').textContent = fmtRp(actualProfit);
+			document.getElementById('out-bep').textContent = gear === 0
+				? 'Untung dari pcs ke-1'
+				: (bepUnits > 0 ? `${bepUnits} pcs terjual` : 'Perlu naikkan harga');
+
+			document.getElementById('hpp-note').innerHTML =
+				`<strong>Kenapa harga jualnya ${fmtRp(idealPrice)}?</strong> Karena potongan admin <strong>${feePct}%</strong> memakan <strong>${fmtRp(adminCut)}</strong> per transaksi. Kalau kamu cuma menaikkan harga tanpa memasukkan potongan aplikasi, untung bersihmu akan diam-diam terkikis.`;
+		}
+
+		[gearEl, matEl, packEl, opsEl, marginEl, feeEl].forEach((el) => el.addEventListener('input', calcHpp));
+
+		feeBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				feeBtns.forEach((b) => b.classList.remove('is-selected'));
+				btn.classList.add('is-selected');
+				feeEl.value = btn.getAttribute('data-fee');
+				calcHpp();
+			});
+		});
+
+		document.querySelectorAll('.ex-btn').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const p = presets[btn.getAttribute('data-ex')];
+				if (!p) return;
+				gearEl.value = p.gear;
+				matEl.value = p.material;
+				packEl.value = p.pack;
+				opsEl.value = p.ops;
+				marginEl.value = p.margin;
+				feeEl.value = p.fee;
+				calcHpp();
+			});
+		});
+
+		document.getElementById('copy-hpp-btn').addEventListener('click', async (e) => {
+			const text =
+				`Simulasi HPP SudutKreatif\n` +
+				`- Modal Produksi (HPP)/pcs: ${document.getElementById('out-hpp').textContent}\n` +
+				`- Saran Harga Jual Ideal: ${document.getElementById('out-price').textContent}\n` +
+				`- Untung Bersih/pcs: ${document.getElementById('out-profit').textContent}\n` +
+				`- Balik Modal Alat: ${document.getElementById('out-bep').textContent}\n` +
+				`Hitung ulang: https://www.sudutkreatif.web.id/kalkulator-usaha`;
+			try {
+				await navigator.clipboard.writeText(text);
+				e.target.textContent = 'Tersalin!';
+				setTimeout(() => { e.target.textContent = 'Salin Hitungan'; }, 1800);
+			} catch {
+				e.target.textContent = 'Gagal salin';
+			}
+		});
+		calcHpp();
+
+		// --- TOOL 2: IDE USAHA MATCHER ---
+		const ideaBank = [
+			{
+				interest: 'digital',
+				budget: ['nol', 'kecil', 'menengah'],
+				title: 'Template Canva & Pembukuan Sederhana untuk UMKM',
+				modal: 'Rp 0 – Rp 150 ribu (pakai laptop/HP & akun gratis dulu)',
+				margin: 'Margin bersih tinggi (±85%–95%) karena dibuat sekali, dijual berkali-kali.',
+				firstFive: 'Tawarkan paket berisi 10 template feed promo ke 5 pemilik kuliner di WhatsApp atau grup lokal, kumpulkan testimoni, lalu pasang di Lynk.id.',
+				preset: { gear: 0, material: 0, pack: 0, ops: 1500, margin: 400, fee: 5 }
+			},
+			{
+				interest: 'digital',
+				budget: ['nol', 'kecil'],
+				title: 'Printable Worksheet Anak & Planner Rumah Tangga',
+				modal: 'Rp 0 – Rp 100 ribu (koneksi internet + Canva gratis)',
+				margin: 'Harga jual Rp 19 rb – Rp 49 rb per bundel PDF tanpa ongkos kirim fisik.',
+				firstFive: 'Bagikan 2 halaman contoh gratis di grup parenting/komunitas sekolah, sertakan link pembelian versi lengkap 50 halaman.',
+				preset: { gear: 0, material: 0, pack: 0, ops: 1000, margin: 500, fee: 5 }
+			},
+			{
+				interest: 'jasa',
+				budget: ['nol', 'kecil', 'menengah'],
+				title: 'Jasa Foto Menu & Video Pendek UMKM Sekitar (Modal HP)',
+				modal: 'Rp 150 ribu – Rp 500 ribu (karton alas polos + lampu meja/reflektor sederhana)',
+				margin: 'Paket 10 foto menu Rp 150 rb – Rp 350 rb per klien UMKM.',
+				firstFive: 'Foto ulang 1 menu warung/kafe langgananmu secara rapi saat beli, kirim hasilnya sebagai portofolio mini dan tawarkan paket foto satu daftar menu.',
+				preset: { gear: 350000, material: 0, pack: 5000, ops: 15000, margin: 200, fee: 0 }
+			},
+			{
+				interest: 'jasa',
+				budget: ['nol', 'kecil'],
+				title: 'Jasa Rapikan Katalog WhatsApp Business & Stiker Label',
+				modal: 'Rp 0 – Rp 250 ribu (laptop/HP + cetak ke percetakan rekanan setelah DP)',
+				margin: 'Bisa ambil selisih jasa desain Rp 50 rb – Rp 150 rb + fee cetak.',
+				firstFive: 'Dekati tetangga yang jual kue/minuman tapi kemasannya masih polos tanpa nama atau nomor WhatsApp.',
+				preset: { gear: 0, material: 12000, pack: 2000, ops: 5000, margin: 120, fee: 0 }
+			},
+			{
+				interest: 'kerajinan',
+				budget: ['kecil', 'menengah'],
+				title: 'Lilin Aromaterapi (Soy Candle) & Hampers Mini PO',
+				modal: 'Rp 400 ribu – Rp 750 ribu (soy wax, gelas jar, fragrance oil, panci tim)',
+				margin: 'HPP ±Rp 18 rb – Rp 22 rb per jar; harga jual wajar Rp 38 rb – Rp 55 rb.',
+				firstFive: 'Buka pre-order khusus teman kantor atau hadiah wisuda/kado ulang tahun minimal 10 pcs sebelum membeli bahan besar.',
+				preset: { gear: 450000, material: 14000, pack: 4000, ops: 2000, margin: 60, fee: 8 }
+			},
+			{
+				interest: 'kerajinan',
+				budget: ['nol', 'kecil'],
+				title: 'Buket Kawat Bulu (Pipe Cleaner) & Kado Custom Wisuda',
+				modal: 'Rp 150 ribu – Rp 350 ribu (kawat bulu, kertas wrap, lem tembak)',
+				margin: 'Tahan lama tanpa layu; modal bahan Rp 18 rb bisa dijual Rp 45 rb – Rp 70 rb.',
+				firstFive: 'Posting 3 contoh warna estetik di status WhatsApp & Instagram kampus sekitar 2 minggu sebelum jadwal wisuda.',
+				preset: { gear: 120000, material: 13000, pack: 5000, ops: 1500, margin: 95, fee: 0 }
+			},
+			{
+				interest: 'kuliner',
+				budget: ['kecil', 'menengah'],
+				title: 'Sambal Botolan / Chilli Oil Tahan Kirim (Sistem PO)',
+				modal: 'Rp 300 ribu – Rp 600 ribu (cabai, bawang, minyak, jar kaca & segel tutup)',
+				margin: 'HPP ±Rp 20 rb – Rp 24 rb per jar 150 gr; harga jual Rp 35 rb – Rp 45 rb.',
+				firstFive: 'Buat batch uji coba 10 botol untuk dijual ke teman kerja/komunitas kos dulu sekaligus minta masukan tingkat pedas & ketahanan segel.',
+				preset: { gear: 300000, material: 16500, pack: 4500, ops: 2500, margin: 55, fee: 8 }
+			},
+			{
+				interest: 'kuliner',
+				budget: ['kecil', 'menengah'],
+				title: 'Meal-Kit Bumbu Dasar & Lauk Siap Masak Pekerja Sibuk',
+				modal: 'Rp 250 ribu – Rp 500 ribu (bumbu segar, plastik vakum/standing pouch)',
+				margin: 'Cocok sistem PO akhir pekan untuk penghuni perumahan/apartemen sekitar.',
+				firstFive: 'Tawarkan paket "Bumbu Dasar 3 Rasa (Merah, Putih, Kuning)" di grup WhatsApp komplek atau kantor tiap hari Kamis untuk dikirim Sabtu pagi.',
+				preset: { gear: 250000, material: 15000, pack: 3000, ops: 2500, margin: 50, fee: 0 }
+			}
+		];
+
+		window.__skLoadPreset = (encoded) => {
+			try {
+				const p = JSON.parse(decodeURIComponent(encoded));
+				gearEl.value = p.gear;
+				matEl.value = p.material;
+				packEl.value = p.pack;
+				opsEl.value = p.ops;
+				marginEl.value = p.margin;
+				feeEl.value = p.fee;
+				calcHpp();
+				activateTab('kalkulator-hpp', true);
+				window.scrollTo({ top: 180, behavior: 'smooth' });
+			} catch {}
+		};
+
+		const bSel = document.getElementById('m-budget');
+		const tSel = document.getElementById('m-time');
+		const iSel = document.getElementById('m-interest');
+
+		function renderMatcher() {
+			const budget = bSel.value;
+			const interest = iSel.value;
+			const timeMode = tSel.value;
+
+			let matches = ideaBank.filter((x) => x.interest === interest && x.budget.includes(budget));
+			if (matches.length === 0) matches = ideaBank.filter((x) => x.interest === interest);
+
+			const timeTip = timeMode === 'sampingan'
+				? 'Jadwal kerja cocok: produksi & balas chat 1–2 jam malam, kirim paket keesokan pagi sebelum berangkat.'
+				: timeMode === 'po'
+					? 'Pola paling aman: kumpulkan pesanan Senin–Kamis, belanja bahan Jumat, produksi & kirim akhir pekan (nol bahan terbuang).'
+					: 'Bisa kejar dua saluran sekaligus: layanan langsung ke UMKM/komunitas lokal + katalog online terstruktur.';
+
+			document.getElementById('matcher-results').innerHTML = matches.map((m) => `
+				<article class="idea-card">
+					<span class="idea-kicker">REKOMENDASI USAHA KREATIF</span>
+					<h3>${m.title}</h3>
+					<p class="idea-meta"><strong>Estimasi Modal:</strong> ${m.modal}</p>
+					<p class="idea-meta"><strong>Potensi Margin:</strong> ${m.margin}</p>
+					<div class="idea-steps">
+						<strong>Cara Cari 5 Pembeli Pertama:</strong>
+						<p>${m.firstFive}</p>
+						<p class="idea-time-tip">${timeTip}</p>
+					</div>
+					<button type="button" class="idea-calc-btn" onclick="window.__skLoadPreset('${encodeURIComponent(JSON.stringify(m.preset))}')">
+						Simulasikan HPP Ide Ini &rarr;
+					</button>
+				</article>
+			`).join('');
+		}
+
+		[bSel, tSel, iSel].forEach((el) => el.addEventListener('change', renderMatcher));
+		renderMatcher();
+	})();
+</script>
+
+<style>
+	.tools-hero {
+		padding: 4.5rem 0 3rem;
+		background: linear-gradient(180deg, rgba(180, 83, 9, 0.08) 0%, var(--bg-color) 100%);
+		border-bottom: 1px solid var(--border-color);
+		text-align: center;
+	}
+
+	.tools-hero-inner {
+		max-width: 840px;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.15rem;
+	}
+
+	.tools-pill {
+		font-size: 0.78rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		background: var(--accent-light);
+		padding: 0.35rem 0.9rem;
+		border-radius: 9999px;
+	}
+
+	.tools-hero h1 {
+		font-size: clamp(2rem, 4vw, 3rem);
+		letter-spacing: -0.03em;
+	}
+
+	.tools-lead {
+		font-size: 1.06rem;
+		color: var(--text-secondary);
+		max-width: 680px;
+		line-height: 1.65;
+	}
+
+	.tools-tabs {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.65rem;
+		margin-top: 0.5rem;
+	}
+
+	.tool-tab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		padding: 0.68rem 1.2rem;
+		border-radius: 9999px;
+		border: 1px solid var(--border-color);
+		background: var(--card-bg);
+		color: var(--text-secondary);
+		font-family: var(--font-sans);
+		font-size: 0.92rem;
+		font-weight: 700;
+		cursor: pointer;
+		transition: var(--transition);
+	}
+
+	.tool-tab.is-active {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #FFFFFF;
+	}
+
+	.tools-workspace {
+		padding: 2.75rem 0 4rem;
+	}
+
+	.workspace-container {
+		max-width: 1020px;
+	}
+
+	.panel-head {
+		margin-bottom: 1.35rem;
+	}
+
+	.panel-kicker {
+		display: inline-block;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		margin-bottom: 0.35rem;
+	}
+
+	.panel-head h2 {
+		font-size: clamp(1.45rem, 2.5vw, 2rem);
+		margin-bottom: 0.4rem;
+	}
+
+	.panel-head p {
+		color: var(--text-secondary);
+		max-width: 720px;
+	}
+
+	.example-strip {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.55rem;
+		margin-bottom: 1.4rem;
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+
+	.ex-btn {
+		padding: 0.38rem 0.8rem;
+		border-radius: 9999px;
+		border: 1px solid var(--border-color);
+		background: var(--card-bg);
+		color: var(--accent);
+		font-weight: 600;
+		font-size: 0.82rem;
+		cursor: pointer;
+	}
+
+	.ex-btn:hover {
+		background: var(--accent-light);
+	}
+
+	.tool-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.12fr;
+		gap: 1.5rem;
+		align-items: start;
+	}
+
+	.control-card, .result-card {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 14px;
+		padding: 1.75rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.field-group {
+		margin-bottom: 1.15rem;
+	}
+
+	.field-group:last-child {
+		margin-bottom: 0;
+	}
+
+	.dual-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.9rem;
+		margin-bottom: 1.15rem;
+	}
+
+	.dual-row .field-group {
+		margin-bottom: 0;
+	}
+
+	.field-label {
+		display: block;
+		font-size: 0.86rem;
+		font-weight: 600;
+		margin-bottom: 0.4rem;
+	}
+
+	.field-label small {
+		font-weight: 400;
+		color: var(--text-secondary);
+	}
+
+	.num-input, .select-input {
+		width: 100%;
+		padding: 0.7rem 0.85rem;
+		border-radius: 9px;
+		border: 1px solid #D8D1C7;
+		font-family: var(--font-sans);
+		font-size: 0.96rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		background: #FFFFFF;
+	}
+
+	.num-input:focus, .select-input:focus {
+		outline: 2px solid var(--accent-light);
+		border-color: var(--accent);
+	}
+
+	.preset-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		margin-top: 0.55rem;
+	}
+
+	.fee-btn {
+		padding: 0.35rem 0.7rem;
+		border-radius: 9999px;
+		border: 1px solid var(--border-color);
+		background: var(--bg-color);
+		font-size: 0.78rem;
+		font-weight: 600;
+		color: var(--text-secondary);
+		cursor: pointer;
+	}
+
+	.fee-btn.is-selected {
+		background: var(--accent-light);
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.result-top {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		gap: 1rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.result-caption {
+		display: block;
+		font-size: 0.73rem;
+		font-weight: 700;
+		letter-spacing: 0.07em;
+		color: var(--text-secondary);
+	}
+
+	.result-big {
+		font-family: var(--font-display);
+		font-size: clamp(1.65rem, 3vw, 2.2rem);
+		font-weight: 800;
+		color: var(--accent);
+	}
+
+	.copy-btn {
+		padding: 0.48rem 0.85rem;
+		border-radius: 8px;
+		border: 1px solid var(--accent);
+		background: #FFFFFF;
+		color: var(--accent);
+		font-size: 0.82rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.copy-btn:hover {
+		background: var(--accent);
+		color: #FFFFFF;
+	}
+
+	.metrics-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.8rem;
+		margin-bottom: 1.2rem;
+	}
+
+	.metric-box {
+		padding: 0.9rem;
+		border-radius: 10px;
+		background: var(--bg-color);
+		border: 1px solid var(--border-color);
+	}
+
+	.metric-box span {
+		display: block;
+		font-size: 0.76rem;
+		color: var(--text-secondary);
+		margin-bottom: 0.25rem;
+	}
+
+	.metric-box strong {
+		font-size: 1.05rem;
+		color: var(--text-primary);
+	}
+
+	.text-warn {
+		color: #B91C1C !important;
+	}
+
+	.metric-profit {
+		background: #ECFDF5;
+		border-color: #A7F3D0;
+	}
+
+	.metric-profit strong {
+		color: var(--accent-green);
+	}
+
+	.note-box {
+		padding: 0.95rem 1rem;
+		border-left: 4px solid var(--accent);
+		background: var(--accent-light);
+		border-radius: 0 10px 10px 0;
+		font-size: 0.88rem;
+		line-height: 1.55;
+		color: var(--text-primary);
+	}
+
+	.tool-links-footer {
+		margin-top: 1.25rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border-color);
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		font-size: 0.83rem;
+	}
+
+	.tool-links-footer span {
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+
+	.tool-links-footer a {
+		color: var(--accent);
+		font-weight: 700;
+		background: var(--accent-light);
+		padding: 0.25rem 0.65rem;
+		border-radius: 6px;
+	}
+
+	/* Matcher */
+	.matcher-controls {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1rem;
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 14px;
+		padding: 1.4rem;
+		margin-bottom: 1.5rem;
+	}
+
+	.matcher-controls .field-group {
+		margin-bottom: 0;
+	}
+
+	.matcher-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.matcher-grid :global(.idea-card) {
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 14px;
+		padding: 1.6rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+		box-shadow: var(--shadow-sm);
+	}
+
+	.matcher-grid :global(.idea-kicker) {
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+	}
+
+	.matcher-grid :global(.idea-card h3) {
+		font-size: 1.22rem;
+		line-height: 1.3;
+	}
+
+	.matcher-grid :global(.idea-meta) {
+		font-size: 0.88rem;
+		color: var(--text-secondary);
+	}
+
+	.matcher-grid :global(.idea-steps) {
+		background: var(--bg-color);
+		border: 1px solid var(--border-color);
+		border-radius: 10px;
+		padding: 0.85rem;
+		font-size: 0.85rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.35rem;
+		margin-top: 0.2rem;
+	}
+
+	.matcher-grid :global(.idea-time-tip) {
+		color: var(--accent-green);
+		font-weight: 600;
+		font-size: 0.8rem;
+	}
+
+	.matcher-grid :global(.idea-calc-btn) {
+		margin-top: auto;
+		padding: 0.72rem 1rem;
+		border-radius: 10px;
+		border: none;
+		background: var(--accent);
+		color: #FFFFFF;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		font-weight: 700;
+		cursor: pointer;
+	}
+
+	.matcher-grid :global(.idea-calc-btn:hover) {
+		background: var(--accent-hover);
+	}
+
+	@media (max-width: 860px) {
+		.tool-grid, .matcher-controls {
+			grid-template-columns: 1fr;
+		}
+		.dual-row, .metrics-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

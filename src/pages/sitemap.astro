@@ -8,22 +8,33 @@ const posts = await getCollection('blog');
 // Define category taxonomies and match posts
 const categories = [
 	{
+		id: 'ekonomi-kreatif',
+		title: 'Ekonomi Kreatif, Ide Usaha & Hitungan HPP',
+		icon: '💡',
+		description: 'Ide usaha kreatif dari rumah modal terjangkau, produk digital, kerajinan custom, kuliner kemasan PO, dan hitungan HPP anti-rugi.',
+		slugs: [
+			'ide-usaha-kreatif-rumahan-modal-kecil-menuju-2027',
+			'cara-menghitung-hpp-dan-harga-jual-usaha-kreatif-rumahan',
+		]
+	},
+	{
 		id: 'desain-tata-letak',
-		title: 'Desain Ruang & Tata Letak Meja',
+		title: 'Sudut Studio & Tata Letak Ruang Produksi',
 		icon: '📐',
-		description: 'Inspirasi penataan ruang kerja minimalis, pemanfaatan ruangan sempit, dekorasi dinding modern, dan psikologi warna cat penunjang fokus.',
+		description: 'Inspirasi penataan sudut kerja di rumah sempit, ruang belajar kreatif, dekorasi dinding, dan suasana pencahayaan kerja.',
 		slugs: [
 			'desain-ruang-kerja-minimalis-di-rumah-sempit',
 			'inspirasi-setup-meja-belajar-kreatif-anak-kos',
 			'ide-warna-cat-ruang-kerja-yang-meningkatkan-fokus',
 			'dekorasi-dinding-ruang-belajar-minimalis-modern',
+			'setup-meja-kerja-bertema-gelap-dark-aesthetic',
 		]
 	},
 	{
 		id: 'ergonomi-kesehatan',
-		title: 'Ergonomi & Kesehatan Kerja',
+		title: 'Ergonomi & Kenyamanan Berkarya Lama',
 		icon: '🪑',
-		description: 'Panduan postur tubuh sehat selama WFH, pemilihan kursi ergonomis terbaik, standing desk terjangkau, serta pencahayaan anti mata lelah.',
+		description: 'Panduan postur sehat saat produksi dari rumah, pemilihan kursi kerja, standing desk terjangkau, dan lampu anti mata lelah.',
 		slugs: [
 			'panduan-memilih-kursi-ergonomis-terbaik-untuk-wfh',
 			'rekomendasi-meja-kerja-standing-desk-harga-terjangkau',
@@ -33,23 +44,17 @@ const categories = [
 	},
 	{
 		id: 'gear-produktivitas',
-		title: 'Gear, Periferal & Dual Monitor',
+		title: 'Peralatan Kerja & Pengelolaan Meja Studio',
 		icon: '🖥️',
-		description: 'Optimalisasi setup dual monitor untuk alur kerja multitasking, rekomendasi keyboard mekanikal terjangkau, dan mouse wireless presisi tinggi.',
+		description: 'Setup dual monitor, desk mat, keyboard & mouse kerja, kabel rapi estetis, rak organizer, serta tanaman meja studio.',
 		slugs: [
 			'panduan-setup-dual-monitor-untuk-produktivitas-maksimal',
 			'cara-memilih-keyboard-mekanikal-murah-untuk-pemula',
 			'rekomendasi-mouse-wireless-terbaik-untuk-produktivitas',
-		]
-	},
-	{
-		id: 'organisasi-estetika',
-		title: 'Estetika Desk Setup & Cable Management',
-		icon: '🔌',
-		description: 'Seni merapikan kabel meja kerja agar bebas kusut, aksesoris esensial meja minimalis, dan tips menata tanaman hias indoor penyegar suasana.',
-		slugs: [
+			'cara-memilih-desk-mat-kulit-atau-felt-berkualitas',
 			'cara-menata-kabel-meja-kerja-agar-rapi-estetis',
 			'aksesoris-meja-kerja-minimalis-penambah-produktivitas',
+			'rekomendasi-rak-organizer-meja-kerja-murah',
 			'cara-menata-tanaman-hias-indoor-di-meja-kerja',
 		]
 	}
@@ -66,21 +71,21 @@ const formatDate = (dateStr: string | Date) => {
 ---
 
 <Layout 
-	title="Sitemap & Indeks Kategori Setup Kerja - SudutKreatif" 
-	description="Peta situs dan direktori kategori panduan SudutKreatif. Jelajahi seluruh panduan desain ruang kerja minimalis, ergonomi WFH, gadget produktivitas, dan cable management.">
+	title="Sitemap & Indeks Kategori Ekonomi Kreatif - SudutKreatif" 
+	description="Peta situs SudutKreatif: direktori ide usaha kreatif rumahan, hitungan HPP, produk digital, dan arsip penataan studio kerja di rumah.">
 	
 	<!-- Hero Section -->
 	<section class="sitemap-hero">
 		<div class="container hero-inner">
-			<span class="badge">DIREKTORI & PETA SITUS</span>
-			<h1>Sitemap & Indeks Kategori</h1>
+			<span class="badge">DIREKTORI &amp; PETA SITUS</span>
+			<h1>Sitemap &amp; Indeks Kategori</h1>
 			<p class="lead">
-				Jelajahi seluruh panduan penataan ruang kerja minimalis, rekomendasi gear ergonomis, tips manajemen meja, dan produktivitas yang tersusun rapi berdasarkan klaster topik.
+				Jelajahi seluruh panduan ekonomi kreatif, rincian modal &amp; HPP usaha rumahan, serta arsip penataan ruang produksi yang tersusun rapi per topik.
 			</p>
 			<div class="hero-stats">
 				<div class="stat-item">
 					<span class="stat-number">{posts.length}</span>
-					<span class="stat-label">Panduan Setup</span>
+					<span class="stat-label">Panduan Terbit</span>
 				</div>
 				<div class="stat-item">
 					<span class="stat-number">{categories.length}</span>
@@ -88,7 +93,7 @@ const formatDate = (dateStr: string | Date) => {
 				</div>
 				<div class="stat-item">
 					<span class="stat-number">100%</span>
-					<span class="stat-label">Akses Terbuka</span>
+					<span class="stat-label">Akses Gratis</span>
 				</div>
 			</div>
 		</div>
@@ -178,6 +183,13 @@ const formatDate = (dateStr: string | Date) => {
 						<div class="static-content">
 							<span class="static-title">Beranda Utama (Home)</span>
 							<p class="static-desc">Halaman depan kurasi setup kerja inspiratif dan artikel terbaru.</p>
+						</div>
+					</a>
+					<a href="/kalkulator-usaha" class="static-page-card">
+						<div class="static-icon">🧮</div>
+						<div class="static-content">
+							<span class="static-title">Kalkulator HPP &amp; Ide Usaha</span>
+							<p class="static-desc">Hitung HPP, harga jual aman, titik balik modal, dan pencocokan ide usaha kreatif.</p>
 						</div>
 					</a>
 					<a href="/about" class="static-page-card">
