@@ -35,7 +35,7 @@ const schema = {
   "description": post.data.description,
   "image": post.data.featured_image 
     ? (post.data.featured_image.startsWith('http') ? post.data.featured_image : new URL(post.data.featured_image, Astro.url.origin).href)
-    : new URL('/favicon.svg', Astro.url.origin).href,
+    : new URL('/images/sudutkreatif-logo.png', Astro.url.origin).href,
   "datePublished": new Date(post.data.date).toISOString(),
   "dateModified": new Date(post.data.date).toISOString(),
   "author": {
@@ -47,7 +47,7 @@ const schema = {
     "name": "SudutKreatif",
     "logo": {
       "@type": "ImageObject",
-      "url": new URL('/favicon.svg', Astro.url.origin).href
+      "url": new URL('/images/sudutkreatif-logo.png', Astro.url.origin).href
     }
   },
   "mainEntityOfPage": {
