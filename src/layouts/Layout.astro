@@ -132,18 +132,383 @@ const ogImage = resolvedImage.startsWith('http')
 			</div>
 		</footer>
 
+		<!-- Sobat Kreatif Floating Assistant -->
+		<div id="sk-sobat" class="sobat-root">
+			<div id="sobat-teaser" class="sobat-teaser" role="status" aria-live="polite">
+				<button id="sobat-teaser-close" class="teaser-close" type="button" aria-label="Tutup saran Sobat Kreatif" title="Tutup">&times;</button>
+				<button id="sobat-teaser-trigger" class="teaser-body" type="button">
+					<span class="teaser-eyebrow">SOBAT KREATIF</span>
+					<span id="sobat-teaser-text" class="teaser-text">Punya modal Rp 500 rb, mulai usaha apa?</span>
+					<span class="teaser-cta">Tanya Sobat Kreatif &rarr;</span>
+				</button>
+			</div>
+
+			<section id="sobat-panel" class="sobat-panel" aria-label="Chat Sobat Kreatif" aria-hidden="true">
+				<header class="sobat-header">
+					<div class="sobat-brand">
+						<span class="sobat-avatar" aria-hidden="true">
+							<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path></svg>
+						</span>
+						<div>
+							<div class="sobat-title">Sobat Kreatif</div>
+							<div class="sobat-subtitle">Asisten Ide Usaha &amp; Hitung HPP</div>
+						</div>
+					</div>
+					<div class="sobat-header-actions">
+						<button id="sobat-reset" class="sobat-icon-btn" type="button" title="Mulai obrolan baru" aria-label="Reset obrolan">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+						</button>
+						<button id="sobat-close" class="sobat-icon-btn" type="button" title="Tutup chat" aria-label="Tutup Sobat Kreatif">&times;</button>
+					</div>
+				</header>
+
+				<div id="sobat-messages" class="sobat-messages">
+					<div class="s-msg s-msg-bot">
+						<div class="s-bubble">
+							Hai! Aku <strong>Sobat Kreatif</strong>. Ceritain saja modal awalmu, produk yang pengen dicoba, atau cara hitung harga jualnya—nanti kubantu carikan panduan dan simulasinya.
+						</div>
+						<div class="s-chips" id="sobat-starter-chips">
+							<button type="button" class="s-chip" data-prompt="Punya modal 500 ribu di 2027, ide usaha kreatif rumahan apa yang cocok?">Ide usaha modal 500 rb</button>
+							<button type="button" class="s-chip" data-prompt="Cara hitung HPP biar nggak rugi di potongan admin marketplace?">Hitung HPP &amp; potongan app</button>
+							<button type="button" class="s-chip" data-prompt="Ide produk digital modal laptop tanpa stok barang">Produk digital modal laptop</button>
+							<button type="button" class="s-chip" data-prompt="Tips pencahayaan studio mini foto produk di kamar sempit">Cahaya studio mini HP</button>
+						</div>
+					</div>
+				</div>
+
+				<form id="sobat-form" class="sobat-form">
+					<input
+						id="sobat-input"
+						type="text"
+						class="sobat-input"
+						placeholder="Tanya misal: 'Modal 500 rb bikin apa?'..."
+						maxlength="500"
+						autocomplete="off"
+					/>
+					<button id="sobat-send" class="sobat-send-btn" type="submit" aria-label="Kirim pertanyaan">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+					</button>
+				</form>
+				<div class="sobat-footnote">Berbasis arsip SudutKreatif &bull; Sudut Ekonomi Kreatif</div>
+			</section>
+
+			<button id="sobat-fab" class="sobat-fab" type="button" aria-label="Buka Sobat Kreatif" aria-expanded="false">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+				<span class="fab-label">Sobat Kreatif</span>
+			</button>
+		</div>
+
 		<script is:inline>
 			(() => {
 				const btn = document.getElementById('sk-menu-btn');
 				const drawer = document.getElementById('sk-mobile-drawer');
-				if (!btn || !drawer) return;
-				btn.addEventListener('click', () => {
-					const open = !drawer.classList.contains('is-open');
-					drawer.classList.toggle('is-open', open);
-					btn.classList.toggle('is-active', open);
-					btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-					drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+				if (btn && drawer) {
+					btn.addEventListener('click', () => {
+						const open = !drawer.classList.contains('is-open');
+						drawer.classList.toggle('is-open', open);
+						btn.classList.toggle('is-active', open);
+						btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+						drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+					});
+				}
+
+				const fab = document.getElementById('sobat-fab');
+				const panel = document.getElementById('sobat-panel');
+				const closeBtn = document.getElementById('sobat-close');
+				const resetBtn = document.getElementById('sobat-reset');
+				const teaser = document.getElementById('sobat-teaser');
+				const teaserClose = document.getElementById('sobat-teaser-close');
+				const teaserTrigger = document.getElementById('sobat-teaser-trigger');
+				const teaserTextEl = document.getElementById('sobat-teaser-text');
+				const form = document.getElementById('sobat-form');
+				const input = document.getElementById('sobat-input');
+				const messagesEl = document.getElementById('sobat-messages');
+				const starterChips = document.getElementById('sobat-starter-chips');
+
+				if (!fab || !panel || !form || !input || !messagesEl) return;
+
+				const SESSION_KEY = 'sk_sobat_kreatif_log_v1';
+				const TEASER_KEY = 'sk_sobat_teaser_dismissed';
+				const teaserPrompts = [
+					'Punya modal Rp 500 rb, mulai usaha apa?',
+					'Cara hitung HPP biar nggak rugi di marketplace?',
+					'Ide produk digital modal laptop tanpa stok'
+				];
+				let teaserIdx = 0;
+				let teaserTimer = null;
+				let history = [];
+				let chatTurns = [];
+				let isBusy = false;
+				let cachedLocalIndex = null;
+
+				function escapeHtml(str) {
+					return String(str || '')
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/"/g, '&quot;')
+						.replace(/'/g, '&#39;');
+				}
+
+				function formatMessageText(text) {
+					return escapeHtml(text)
+						.replace(/\[([^\]]+)\]\((\/[a-zA-Z0-9\-/#_]+)\)/g, '<a href="$2" style="color:var(--accent);text-decoration:underline;font-weight:600">$1</a>')
+						.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+						.replace(/\n\n/g, '<br><br>')
+						.replace(/\n/g, '<br>');
+				}
+
+				function persistSession() {
+					try {
+						sessionStorage.setItem(SESSION_KEY, JSON.stringify({ history: history.slice(-8), turns: chatTurns.slice(-8) }));
+					} catch {}
+				}
+
+				function hideTeaser(remember) {
+					if (teaser) teaser.classList.remove('is-visible');
+					if (teaserTimer) {
+						clearInterval(teaserTimer);
+						teaserTimer = null;
+					}
+					if (remember) {
+						try { sessionStorage.setItem(TEASER_KEY, '1'); } catch {}
+					}
+				}
+
+				function openPanel(prefillPrompt) {
+					panel.classList.add('is-open');
+					panel.setAttribute('aria-hidden', 'false');
+					fab.setAttribute('aria-expanded', 'true');
+					fab.classList.add('is-open');
+					hideTeaser(true);
+					if (prefillPrompt) {
+						sendQuery(prefillPrompt);
+					} else {
+						setTimeout(() => input.focus(), 120);
+					}
+				}
+
+				function closePanel() {
+					panel.classList.remove('is-open');
+					panel.setAttribute('aria-hidden', 'true');
+					fab.setAttribute('aria-expanded', 'false');
+					fab.classList.remove('is-open');
+				}
+
+				function appendUserMessage(text) {
+					const wrap = document.createElement('div');
+					wrap.className = 's-msg s-msg-user';
+					wrap.innerHTML = `<div class="s-bubble s-bubble-user">${escapeHtml(text)}</div>`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+				}
+
+				function appendTyping() {
+					const wrap = document.createElement('div');
+					wrap.className = 's-msg s-msg-bot s-typing-wrap';
+					wrap.innerHTML = `<div class="s-bubble s-typing"><span></span><span></span><span></span></div>`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+					return wrap;
+				}
+
+				function appendBotMessage(reply, recommendations, tool) {
+					const wrap = document.createElement('div');
+					wrap.className = 's-msg s-msg-bot';
+					let cardsHtml = '';
+
+					if (tool && tool.href) {
+						cardsHtml += `
+							<a href="${escapeHtml(tool.href)}" class="s-tool-card">
+								<span class="s-tool-badge">ALAT HITUNG PAS &bull; ${escapeHtml(tool.label || 'KALKULATOR USAHA')}</span>
+								<span class="s-tool-title">${escapeHtml(tool.title || 'Buka Kalkulator HPP & Ide Usaha')}</span>
+								<span class="s-rec-cta">Coba Langsung &rarr;</span>
+							</a>
+						`;
+					}
+
+					if (Array.isArray(recommendations) && recommendations.length > 0) {
+						cardsHtml += recommendations.map((rec) => `
+							<a href="/blog/${escapeHtml(rec.slug)}" class="s-rec-card">
+								<span class="s-rec-tag">${escapeHtml(rec.tag || 'EKONOMI KREATIF')}</span>
+								<span class="s-rec-title">${escapeHtml(rec.title)}</span>
+								<span class="s-rec-cta">Baca Panduan Lengkap &rarr;</span>
+							</a>
+						`).join('');
+					}
+
+					wrap.innerHTML = `<div class="s-bubble">${formatMessageText(reply)}</div>${cardsHtml ? `<div class="s-recs">${cardsHtml}</div>` : ''}`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+				}
+
+				async function fallbackLocalAssistant(query) {
+					if (!cachedLocalIndex) {
+						const r = await fetch('/kreatif-index.json');
+						const j = await r.json();
+						cachedLocalIndex = j.articles || [];
+					}
+					const q = query.toLowerCase();
+					const terms = q.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 3);
+					const ranked = cachedLocalIndex
+						.map((a) => {
+							const hay = `${a.title} ${a.description} ${(a.tags || []).join(' ')} ${a.excerpt || ''}`.toLowerCase();
+							let score = 0;
+							terms.forEach((t) => { if (hay.includes(t)) score += 3; });
+							return { a, score };
+						})
+						.sort((x, y) => y.score - x.score);
+
+					const top = (ranked.filter((x) => x.score > 0).length ? ranked.filter((x) => x.score > 0) : ranked)
+						.slice(0, 3)
+						.map((x) => x.a);
+
+					const isHpp = /hpp|harga jual|untung|margin|bep|potongan|marketplace/.test(q);
+					const tool = isHpp
+						? { href: '/kalkulator-usaha#kalkulator-hpp', label: 'Kalkulator HPP & Harga Jual', title: 'Hitung Modal, Potongan Marketplace & Balik Modal' }
+						: { href: '/kalkulator-usaha#ide-usaha', label: 'Cari Ide Usaha Sesuai Modal', title: 'Cocokkan Modal & Waktu Luang Jadi Usaha Kreatif' };
+
+					const reply = [
+						`Ini panduan SudutKreatif yang paling nyambung dengan pertanyaanmu:`,
+						...top.map((a) => `• **${a.title}** — ${a.description || 'Panduan usaha kreatif'}`),
+						`Klik kartu alat hitung atau artikel di bawah biar langsung dapat angkanya ya.`
+					].join('\n\n');
+
+					return {
+						reply,
+						tool,
+						recommendations: top.map((a) => ({
+							slug: a.slug,
+							title: a.title,
+							tag: (a.tags && a.tags[0]) || 'EKONOMI KREATIF'
+						}))
+					};
+				}
+
+				async function sendQuery(rawText) {
+					const text = String(rawText || '').trim();
+					if (!text || isBusy) return;
+
+					isBusy = true;
+					input.value = '';
+					appendUserMessage(text);
+					const typingEl = appendTyping();
+
+					if (typeof window.gtag === 'function') {
+						try { window.gtag('event', 'sobat_kreatif_query', { query_preview: text.slice(0, 60) }); } catch {}
+					}
+
+					try {
+						let data = null;
+						const res = await fetch('/api/sobat-kreatif', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ message: text, history })
+						});
+						if (res.ok) {
+							data = await res.json();
+						} else {
+							data = await fallbackLocalAssistant(text);
+						}
+
+						typingEl.remove();
+						appendBotMessage(data.reply, data.recommendations, data.tool);
+						history.push({ role: 'user', content: text });
+						history.push({ role: 'assistant', content: data.reply });
+						if (history.length > 8) history = history.slice(-8);
+						chatTurns.push({ user: text, reply: data.reply, recommendations: data.recommendations || [], tool: data.tool || null });
+						persistSession();
+					} catch {
+						try {
+							const fallbackData = await fallbackLocalAssistant(text);
+							typingEl.remove();
+							appendBotMessage(fallbackData.reply, fallbackData.recommendations, fallbackData.tool);
+							chatTurns.push({ user: text, reply: fallbackData.reply, recommendations: fallbackData.recommendations || [], tool: fallbackData.tool || null });
+							persistSession();
+						} catch {
+							typingEl.remove();
+							appendBotMessage('Koneksi ke Sobat Kreatif lagi terganggu sebentar. Kamu bisa langsung cari topik lewat halaman /search atau buka /kalkulator-usaha ya.', [], null);
+						}
+					} finally {
+						isBusy = false;
+					}
+				}
+
+				try {
+					const savedRaw = sessionStorage.getItem(SESSION_KEY);
+					if (savedRaw) {
+						const parsed = JSON.parse(savedRaw);
+						if (Array.isArray(parsed.history)) history = parsed.history;
+						if (Array.isArray(parsed.turns) && parsed.turns.length > 0) {
+							chatTurns = parsed.turns;
+							chatTurns.forEach((t) => {
+								appendUserMessage(t.user);
+								appendBotMessage(t.reply, t.recommendations, t.tool);
+							});
+						}
+					}
+				} catch {}
+
+				fab.addEventListener('click', () => {
+					if (panel.classList.contains('is-open')) closePanel();
+					else openPanel();
 				});
+
+				if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+				if (resetBtn) {
+					resetBtn.addEventListener('click', () => {
+						history = [];
+						chatTurns = [];
+						try { sessionStorage.removeItem(SESSION_KEY); } catch {}
+						const children = Array.from(messagesEl.children);
+						children.slice(1).forEach((el) => el.remove());
+						input.focus();
+					});
+				}
+
+				if (teaserClose) {
+					teaserClose.addEventListener('click', (e) => {
+						e.stopPropagation();
+						hideTeaser(true);
+					});
+				}
+
+				if (teaserTrigger) {
+					teaserTrigger.addEventListener('click', () => {
+						const prompt = teaserTextEl ? teaserTextEl.textContent : '';
+						openPanel(prompt);
+					});
+				}
+
+				if (starterChips) {
+					starterChips.addEventListener('click', (e) => {
+						const chip = e.target.closest('.s-chip');
+						if (!chip) return;
+						const prompt = chip.getAttribute('data-prompt') || chip.textContent;
+						sendQuery(prompt);
+					});
+				}
+
+				form.addEventListener('submit', (e) => {
+					e.preventDefault();
+					sendQuery(input.value);
+				});
+
+				let teaserDismissed = false;
+				try { teaserDismissed = sessionStorage.getItem(TEASER_KEY) === '1'; } catch {}
+				const onToolsPage = window.location.pathname.startsWith('/kalkulator-usaha');
+				if (teaser && teaserTextEl && !teaserDismissed && !onToolsPage && chatTurns.length === 0) {
+					setTimeout(() => {
+						if (!panel.classList.contains('is-open')) {
+							teaser.classList.add('is-visible');
+							teaserTimer = setInterval(() => {
+								teaserIdx = (teaserIdx + 1) % teaserPrompts.length;
+								teaserTextEl.textContent = teaserPrompts[teaserIdx];
+							}, 5500);
+						}
+					}, 4500);
+				}
 			})();
 		</script>
 	</body>
@@ -366,6 +731,418 @@ const ogImage = resolvedImage.startsWith('http')
 		}
 		.mobile-nav-controls {
 			display: flex;
+		}
+	}
+
+	/* Sobat Kreatif Assistant Styles */
+	.sobat-root {
+		position: fixed;
+		right: 1.35rem;
+		bottom: 1.35rem;
+		z-index: 950;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.75rem;
+	}
+
+	.sobat-fab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.55rem;
+		padding: 0.78rem 1.18rem;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		background: linear-gradient(135deg, #B45309 0%, #D97706 100%);
+		color: #FFFFFF;
+		font-family: var(--font-sans);
+		font-size: 0.9rem;
+		font-weight: 700;
+		cursor: pointer;
+		box-shadow: 0 12px 28px rgba(180, 83, 9, 0.28);
+		transition: var(--transition);
+	}
+
+	.sobat-fab:hover {
+		transform: translateY(-2px);
+		box-shadow: 0 16px 34px rgba(180, 83, 9, 0.34);
+	}
+
+	.sobat-fab.is-open {
+		background: #221E1B;
+	}
+
+	.sobat-teaser {
+		display: none;
+		position: relative;
+		max-width: 280px;
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-left: 4px solid var(--accent);
+		border-radius: 12px;
+		padding: 0.85rem 1.8rem 0.85rem 1rem;
+		box-shadow: var(--shadow-lg);
+	}
+
+	.sobat-teaser.is-visible {
+		display: block;
+		animation: sobatSlideUp 0.28s ease-out;
+	}
+
+	.teaser-close {
+		position: absolute;
+		top: 0.35rem;
+		right: 0.45rem;
+		width: 24px;
+		height: 24px;
+		border: none;
+		background: transparent;
+		color: var(--text-secondary);
+		font-size: 1.05rem;
+		cursor: pointer;
+	}
+
+	.teaser-body {
+		border: none;
+		background: transparent;
+		text-align: left;
+		cursor: pointer;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		font-family: var(--font-sans);
+	}
+
+	.teaser-eyebrow {
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+	}
+
+	.teaser-text {
+		font-size: 0.88rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		line-height: 1.38;
+	}
+
+	.teaser-cta {
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--accent-hover);
+	}
+
+	.sobat-panel {
+		display: none;
+		width: min(390px, calc(100vw - 2rem));
+		height: min(560px, calc(100vh - 6.5rem));
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 16px;
+		box-shadow: var(--shadow-lg);
+		flex-direction: column;
+		overflow: hidden;
+	}
+
+	.sobat-panel.is-open {
+		display: flex;
+		animation: sobatSlideUp 0.22s ease-out;
+	}
+
+	.sobat-header {
+		padding: 0.9rem 1.05rem;
+		background: linear-gradient(135deg, #92400E 0%, #B45309 100%);
+		color: #FFFFFF;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.sobat-brand {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.sobat-avatar {
+		width: 34px;
+		height: 34px;
+		border-radius: 10px;
+		background: rgba(255, 255, 255, 0.16);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.sobat-title {
+		font-family: var(--font-display);
+		font-size: 1.02rem;
+		font-weight: 700;
+		line-height: 1.15;
+	}
+
+	.sobat-subtitle {
+		font-size: 0.74rem;
+		opacity: 0.9;
+	}
+
+	.sobat-header-actions {
+		display: flex;
+		gap: 0.35rem;
+	}
+
+	.sobat-icon-btn {
+		width: 28px;
+		height: 28px;
+		border-radius: 8px;
+		border: none;
+		background: rgba(255, 255, 255, 0.16);
+		color: #FFFFFF;
+		font-size: 1rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.sobat-icon-btn:hover {
+		background: rgba(255, 255, 255, 0.28);
+	}
+
+	.sobat-messages {
+		flex: 1;
+		overflow-y: auto;
+		padding: 1rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		background: var(--bg-color);
+	}
+
+	.sobat-messages :global(.s-msg) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+
+	.sobat-messages :global(.s-msg-user) {
+		align-items: flex-end;
+	}
+
+	.sobat-messages :global(.s-msg-bot) {
+		align-items: flex-start;
+	}
+
+	.sobat-messages :global(.s-bubble) {
+		max-width: 92%;
+		padding: 0.8rem 0.95rem;
+		border-radius: 12px;
+		background: var(--card-bg);
+		border: 1px solid var(--border-color);
+		box-shadow: var(--shadow-sm);
+		font-size: 0.88rem;
+		line-height: 1.55;
+		color: var(--text-primary);
+	}
+
+	.sobat-messages :global(.s-bubble-user) {
+		background: var(--accent);
+		border-color: var(--accent);
+		color: #FFFFFF;
+	}
+
+	.sobat-messages :global(.s-chips) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.42rem;
+		margin-top: 0.2rem;
+	}
+
+	.sobat-messages :global(.s-chip) {
+		padding: 0.38rem 0.72rem;
+		border-radius: 9999px;
+		border: 1px solid rgba(180, 83, 9, 0.25);
+		background: var(--accent-light);
+		color: var(--accent-hover);
+		font-family: var(--font-sans);
+		font-size: 0.77rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.sobat-messages :global(.s-chip:hover) {
+		background: var(--accent);
+		color: #FFFFFF;
+	}
+
+	.sobat-messages :global(.s-recs) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		width: 100%;
+		margin-top: 0.15rem;
+	}
+
+	.sobat-messages :global(.s-tool-card),
+	.sobat-messages :global(.s-rec-card) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		padding: 0.78rem 0.92rem;
+		border-radius: 11px;
+		border: 1px solid #DED5C8;
+		border-left: 3.5px solid var(--accent);
+		background: var(--card-bg);
+		box-shadow: 0 2px 6px rgba(34, 30, 27, 0.05);
+		text-decoration: none;
+		transition: var(--transition);
+	}
+
+	.sobat-messages :global(.s-tool-card) {
+		background: linear-gradient(135deg, #FEF6E6 0%, #EFF7F2 100%);
+		border-color: rgba(22, 101, 52, 0.28);
+		border-left: 3.5px solid var(--accent-green);
+	}
+
+	.sobat-messages :global(.s-tool-card:hover),
+	.sobat-messages :global(.s-rec-card:hover) {
+		border-color: var(--accent);
+		box-shadow: 0 4px 12px rgba(180, 83, 9, 0.14);
+		transform: translateY(-1px);
+	}
+
+	.sobat-messages :global(.s-tool-badge) {
+		display: inline-block;
+		align-self: flex-start;
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		color: var(--accent-green);
+		background: rgba(22, 101, 52, 0.1);
+		padding: 0.12rem 0.48rem;
+		border-radius: 9999px;
+		margin-bottom: 0.08rem;
+	}
+
+	.sobat-messages :global(.s-rec-tag) {
+		display: inline-block;
+		align-self: flex-start;
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		color: var(--accent-hover);
+		background: var(--accent-light);
+		padding: 0.12rem 0.48rem;
+		border-radius: 9999px;
+		margin-bottom: 0.08rem;
+	}
+
+	.sobat-messages :global(.s-tool-title),
+	.sobat-messages :global(.s-rec-title) {
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--text-primary);
+		line-height: 1.35;
+	}
+
+	.sobat-messages :global(.s-rec-cta) {
+		font-size: 0.75rem;
+		font-weight: 700;
+		color: var(--accent);
+		margin-top: 0.15rem;
+	}
+
+	.sobat-messages :global(.s-typing) {
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		padding: 0.72rem 1rem;
+	}
+
+	.sobat-messages :global(.s-typing span) {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--accent);
+		opacity: 0.45;
+		animation: sobatPulse 1s infinite ease-in-out;
+	}
+
+	.sobat-messages :global(.s-typing span:nth-child(2)) { animation-delay: 0.15s; }
+	.sobat-messages :global(.s-typing span:nth-child(3)) { animation-delay: 0.3s; }
+
+	.sobat-form {
+		display: flex;
+		gap: 0.5rem;
+		padding: 0.7rem 0.8rem;
+		border-top: 1px solid var(--border-color);
+		background: var(--card-bg);
+	}
+
+	.sobat-input {
+		flex: 1;
+		padding: 0.58rem 0.8rem;
+		border-radius: 9px;
+		border: 1px solid #D8D1C7;
+		font-family: var(--font-sans);
+		font-size: 0.88rem;
+		color: var(--text-primary);
+	}
+
+	.sobat-input:focus {
+		outline: 2px solid var(--accent-light);
+		border-color: var(--accent);
+	}
+
+	.sobat-send-btn {
+		width: 38px;
+		height: 38px;
+		border-radius: 9px;
+		border: none;
+		background: var(--accent);
+		color: #FFFFFF;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+	}
+
+	.sobat-send-btn:hover {
+		background: var(--accent-hover);
+	}
+
+	.sobat-footnote {
+		padding: 0.35rem 0.8rem 0.5rem;
+		font-size: 0.7rem;
+		color: var(--text-secondary);
+		text-align: center;
+		background: var(--card-bg);
+	}
+
+	@keyframes sobatSlideUp {
+		from { opacity: 0; transform: translateY(10px); }
+		to { opacity: 1; transform: translateY(0); }
+	}
+
+	@keyframes sobatPulse {
+		0%, 80%, 100% { opacity: 0.35; transform: scale(0.9); }
+		40% { opacity: 1; transform: scale(1.1); }
+	}
+
+	@media (max-width: 600px) {
+		.sobat-root {
+			right: 0.85rem;
+			bottom: 0.9rem;
+		}
+		.sobat-fab {
+			padding: 0.68rem 1rem;
+			font-size: 0.84rem;
+		}
+		.sobat-panel {
+			width: calc(100vw - 1.5rem);
+			height: min(500px, calc(100vh - 5.5rem));
 		}
 	}
 </style>
