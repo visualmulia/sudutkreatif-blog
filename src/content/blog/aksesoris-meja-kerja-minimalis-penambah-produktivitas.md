@@ -1,12 +1,14 @@
 ---
-title: "10 Aksesoris Meja Kerja Minimalis yang Terbukti Meningkatkan Produktivitas"
-date: "2026-08-04"
-author: "Admin"
-featured_image: ""
+title: 10 Aksesoris Meja Kerja Minimalis yang Terbukti Meningkatkan Produktivitas
+date: 2026-08-04
+author: Sudut Kreatif
+featured_image: /images/uploads/warm-minimalist-desk-setup-2.png
+description: "Temukan aksesoris meja kerja minimalis penambah produktivitas
+  terbaik: dari pen holder, lampu kerja, hingga cable organizer. Simak
+  rekomendasi lengkapnya di sini!"
 tags:
-  - "aksesoris meja kerja"
-  - "meja kerja minimalis"
-description: "Temukan aksesoris meja kerja minimalis penambah produktivitas terbaik: dari pen holder, lampu kerja, hingga cable organizer. Simak rekomendasi lengkapnya di sini!"
+  - aksesoris meja kerja
+  - meja kerja minimalis
 ---
 
 Apakah Anda sering merasa kurang fokus atau cepat lelah saat bekerja di depan meja? Solusinya mungkin bukan pada pekerjaannya, melainkan pada kondisi meja kerja Anda. Meja kerja yang berantakan atau tidak tertata dapat mengganggu konsentrasi dan menurunkan produktivitas. Kabar baiknya, Anda tidak perlu merombak total ruangan; cukup dengan menambahkan beberapa aksesoris meja kerja minimalis penambah produktivitas, Anda bisa mengubah suasana kerja menjadi lebih nyaman dan efisien.
