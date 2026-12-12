@@ -1,12 +1,13 @@
 ---
-title: "10 Rekomendasi Monitor Bar Light Terbaik untuk Mata Lelah (2026)"
-date: "2026-09-29"
-author: "Admin"
-featured_image: ""
+title: 10 Rekomendasi Monitor Bar Light Terbaik untuk Mata Lelah (2026)
+date: 2026-09-29
+author: Sudut Kreatif
+featured_image: /images/uploads/rekomendasi-monitor-bar-light-4.png
+description: "Monitor bar light terbaik untuk mata lelah: solusi pencahayaan
+  ergonomis. Simak rekomendasi, fitur, dan perbandingan produk terbaik 2026."
 tags:
-  - "Monitor Light Bar"
-  - "Kesehatan Mata"
-description: "Monitor bar light terbaik untuk mata lelah: solusi pencahayaan ergonomis. Simak rekomendasi, fitur, dan perbandingan produk terbaik 2026."
+  - Monitor Light Bar
+  - Kesehatan Mata
 ---
 
 ## Mengapa Monitor Bar Light Penting untuk Mata Lelah?
