@@ -1,12 +1,15 @@
 ---
-title: "Rekomendasi Mouse Wireless Terbaik untuk Produktivitas: 10 Pilihan Andal di 2026"
-date: "2026-10-27"
-author: "Admin"
-featured_image: ""
+title: "Rekomendasi Mouse Wireless Terbaik untuk Produktivitas: 10 Pilihan Andal
+  di 2026"
+date: 2026-10-27
+author: Sudut Kreatif
+featured_image: /images/uploads/charcoal-ergonomic-mouse-workspace-guide-1.png
+description: Cari mouse wireless terbaik untuk produktivitas? Simak rekomendasi
+  dari Logitech, JETE, Rexus, hingga Xiaomi dengan fitur unggulan dan harga
+  bersaing.
 tags:
-  - "Mouse Wireless"
-  - "Produktivitas"
-description: "Cari mouse wireless terbaik untuk produktivitas? Simak rekomendasi dari Logitech, JETE, Rexus, hingga Xiaomi dengan fitur unggulan dan harga bersaing."
+  - Mouse Wireless
+  - Produktivitas
 ---
 
 ## Mengapa Mouse Wireless Penting untuk Produktivitas?
