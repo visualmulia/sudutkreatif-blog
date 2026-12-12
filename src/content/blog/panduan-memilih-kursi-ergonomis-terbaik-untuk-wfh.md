@@ -1,12 +1,14 @@
 ---
 title: "Panduan Memilih Kursi Ergonomis Terbaik untuk WFH: Tips & Rekomendasi 2025"
-date: "2026-07-28"
-author: "Admin"
-featured_image: ""
+date: 2026-07-28
+author: Sudut Kreatif
+featured_image: /images/uploads/ergonomic-chair-guide-for-home-office-3.png
+description: Cari panduan memilih kursi ergonomis terbaik untuk WFH? Simak tips
+  memilih, rekomendasi budget 5 jutaan, dan tabel perbandingan fitur penting
+  agar kerja nyaman dan sehat.
 tags:
-  - "kursi ergonomis"
-  - "WFH"
-description: "Cari panduan memilih kursi ergonomis terbaik untuk WFH? Simak tips memilih, rekomendasi budget 5 jutaan, dan tabel perbandingan fitur penting agar kerja nyaman dan sehat."
+  - kursi ergonomis
+  - WFH
 ---
 
 Bekerja dari rumah (WFH) dalam jangka panjang menuntut dukungan postur tubuh yang optimal. Kursi ergonomis terbaik untuk WFH bukan sekadar kursi nyaman, melainkan investasi kesehatan yang mencegah sakit punggung, leher, dan pinggul. Artikel ini akan memandu Anda memilih kursi yang tepat sesuai kebutuhan dan budget, lengkap dengan tabel perbandingan fitur.
