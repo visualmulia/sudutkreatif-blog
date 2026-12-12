@@ -1,12 +1,15 @@
 ---
-title: "Cara Menata Kabel Meja Kerja agar Rapi Estetis: Panduan Lengkap Setup Minimalis"
-date: "2026-07-21"
-author: "Admin"
-featured_image: ""
+title: "Cara Menata Kabel Meja Kerja agar Rapi Estetis: Panduan Lengkap Setup
+  Minimalis"
+date: 2026-07-21
+author: Sudut Kreatif
+featured_image: /images/uploads/calm-home-office-cable-organization-1.png
+description: Pelajari cara menata kabel meja kerja agar rapi estetis dengan 7
+  langkah mudah. Gunakan cable clip, cable box, dan velcro tie untuk workspace
+  minimalis bebas kusut.
 tags:
-  - "cara menata kabel meja kerja agar rapi estetis"
-  - "cable management"
-description: "Pelajari cara menata kabel meja kerja agar rapi estetis dengan 7 langkah mudah. Gunakan cable clip, cable box, dan velcro tie untuk workspace minimalis bebas kusut."
+  - cara menata kabel meja kerja agar rapi estetis
+  - cable management
 ---
 
 ## Pendahuluan
