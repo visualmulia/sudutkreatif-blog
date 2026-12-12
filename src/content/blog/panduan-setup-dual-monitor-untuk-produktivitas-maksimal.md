@@ -1,12 +1,14 @@
 ---
-title: "Panduan Setup Dual Monitor untuk Produktivitas Maksimal"
-date: "2026-11-03"
-author: "Admin"
-featured_image: ""
+title: Panduan Setup Dual Monitor untuk Produktivitas Maksimal
+date: 2026-11-03
+author: Sudut Kreatif
+featured_image: /images/uploads/warm-dual-monitor-home-office-setup-2.png
+description: Panduan lengkap setup dual monitor untuk produktivitas maksimal.
+  Pelajari cara menghubungkan, mengatur, dan mengoptimalkan dua layar di Windows
+  dan macOS.
 tags:
-  - "dual monitor"
-  - "produktivitas"
-description: "Panduan lengkap setup dual monitor untuk produktivitas maksimal. Pelajari cara menghubungkan, mengatur, dan mengoptimalkan dua layar di Windows dan macOS."
+  - dual monitor
+  - produktivitas
 ---
 
 ## Mengapa Dual Monitor Meningkatkan Produktivitas?
