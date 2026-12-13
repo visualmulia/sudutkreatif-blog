@@ -1,12 +1,14 @@
 ---
-title: "7 Ide Warna Cat Ruang Kerja yang Meningkatkan Fokus dan Produktivitas"
-date: "2026-10-13"
-author: "Admin"
-featured_image: ""
+title: 7 Ide Warna Cat Ruang Kerja yang Meningkatkan Fokus dan Produktivitas
+date: 2026-10-13
+author: Admin
+featured_image: /images/uploads/sage-home-office-paint-swatches-2.png
+description: Temukan ide warna cat ruang kerja yang meningkatkan fokus, seperti
+  biru pastel, hijau sage, dan abu-abu netral. Ciptakan suasana produktif dengan
+  pilihan warna tepat.
 tags:
-  - "Warna Cat Ruang Kerja"
-  - "Desain Interior"
-description: "Temukan ide warna cat ruang kerja yang meningkatkan fokus, seperti biru pastel, hijau sage, dan abu-abu netral. Ciptakan suasana produktif dengan pilihan warna tepat."
+  - Warna Cat Ruang Kerja
+  - Desain Interior
 ---
 
 ## Mengapa Warna Cat Ruang Kerja Mempengaruhi Fokus?
