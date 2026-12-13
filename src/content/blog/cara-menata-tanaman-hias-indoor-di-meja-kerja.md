@@ -1,12 +1,15 @@
 ---
-title: "Cara Menata Tanaman Hias Indoor di Meja Kerja: Panduan Lengkap untuk Ruang Kerja Produktif"
-date: "2026-10-20"
-author: "Admin"
-featured_image: ""
+title: "Cara Menata Tanaman Hias Indoor di Meja Kerja: Panduan Lengkap untuk
+  Ruang Kerja Produktif"
+date: 2026-10-20
+author: Admin
+featured_image: /images/uploads/sunlit-plants-on-an-oak-desk-3.png
+description: Pelajari cara menata tanaman hias indoor di meja kerja agar ruangan
+  lebih estetik dan produktif. Simak tips, rekomendasi tanaman, dan tabel
+  perbandingan di sini.
 tags:
-  - "tanaman hias indoor"
-  - "dekorasi meja kerja"
-description: "Pelajari cara menata tanaman hias indoor di meja kerja agar ruangan lebih estetik dan produktif. Simak tips, rekomendasi tanaman, dan tabel perbandingan di sini."
+  - tanaman hias indoor
+  - dekorasi meja kerja
 ---
 
 ## Mengapa Menata Tanaman Hias Indoor di Meja Kerja Itu Penting?
