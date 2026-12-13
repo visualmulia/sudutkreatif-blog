@@ -1,12 +1,13 @@
 ---
 title: "Cara Memilih Keyboard Mekanikal Murah untuk Pemula: Panduan Lengkap 2026"
-date: "2026-10-06"
-author: "Admin"
-featured_image: ""
+date: 2026-10-06
+author: Admin
+featured_image: /images/uploads/affordable-mechanical-keyboard-for-beginners-1.png
+description: Panduan lengkap cara memilih keyboard mekanikal murah untuk pemula.
+  Simak tips memilih switch, keycap, dan fitur penting agar tidak salah beli.
 tags:
-  - "keyboard mekanikal"
-  - "pemula"
-description: "Panduan lengkap cara memilih keyboard mekanikal murah untuk pemula. Simak tips memilih switch, keycap, dan fitur penting agar tidak salah beli."
+  - keyboard mekanikal
+  - pemula
 ---
 
 ## Mengapa Keyboard Mekanikal Murah Cocok untuk Pemula?
